@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Odisha Ride</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <h2>Odisha Ride</h2>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Safety</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <main class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Ride Safe.<br>
+                Ride Smart.
+            </h1>
+
+            <p>
+                Your trusted local ride platform for Odisha.
+            </p>
+
+            <button id="bookRideBtn">
+                Book a Ride
+            </button>
+
+        </div>
+
+
+        <!-- BOOKING CARD -->
+
+        <div class="hero-card">
+
+            <h3>Book Your Ride</h3>
+
+            <input
+                id="pickup"
+                type="text"
+                placeholder="Pickup location"
+            >
+
+            <input
+                id="destination"
+                type="text"
+                placeholder="Destination"
+            >
+
+            <button id="findRideBtn">
+                Find a Ride
+            </button>
+
+
+            <!-- RIDE RESULT -->
+
+            <div id="rideResult" class="ride-result">
+
+                <p id="rideMessage"></p>
+
+                <p id="fareDisplay"></p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
