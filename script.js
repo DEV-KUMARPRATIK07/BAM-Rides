@@ -1,108 +1,2982 @@
-console.log("Odisha Ride App Started");
+/* =========================================================
+   BAM RIDES — MAIN JAVASCRIPT
+   Premium Konark Theme
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =====================================================
+       CONFIG
+    ===================================================== */
+
+    const BOOKING_KEY = "bamBookings";
+    const CAPTAIN_KEY = "bamCaptainApplications";
+
+    const rideData = {
+        bike: {
+            name: "BAM Bike",
+            icon: "🏍️",
+            baseFare: 30,
+            perKm: 8,
+            minFare: 30
+        },
+
+        auto: {
+            name: "BAM Auto",
+            icon: "🛺",
+            baseFare: 40,
+            perKm: 12,
+            minFare: 40
+        },
+
+        car: {
+            name: "BAM Car",
+            icon: "🚗",
+            baseFare: 70,
+            perKm: 18,
+            minFare: 70
+        }
+    };
 
 
-// =========================
-// 1. BOOK A RIDE BUTTON
-// =========================
+    /* =====================================================
+       DOM ELEMENTS
+    ===================================================== */
 
-let bookRideBtn =
-    document.getElementById("bookRideBtn");
+    const loader =
+        document.getElementById("pageLoader");
 
-bookRideBtn.addEventListener("click", function () {
+    const navbar =
+        document.getElementById("navbar");
 
-    alert("Ride booking started!");
+    const mobileMenuBtn =
+        document.getElementById("mobileMenuBtn");
 
-});
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const bookingForm =
+        document.getElementById("bookingForm");
+
+    const pickupInput =
+        document.getElementById("pickupInput");
+
+    const dropInput =
+        document.getElementById("dropInput");
+
+    const farePreview =
+        document.getElementById("farePreview");
+
+    const rideCards =
+        document.querySelectorAll(".ride-card");
+
+    const bookingModal =
+        document.getElementById("bookingModal");
+
+    const modalClose =
+        document.getElementById("modalClose");
+
+    const modalPickup =
+        document.getElementById("modalPickup");
+
+    const modalDrop =
+        document.getElementById("modalDrop");
+
+    const bookingMessage =
+        document.getElementById("bookingMessage");
+
+    const bookingConfirmForm =
+        document.getElementById("bookingConfirmForm");
+
+    const bookingHistoryList =
+        document.getElementById("bookingHistoryList");
+
+    const historyCount =
+        document.getElementById("historyCount");
+
+    const historyDetailOverlay =
+        document.getElementById("historyDetailOverlay");
+
+    const historyDetailContent =
+        document.getElementById("historyDetailContent");
+
+    const bamToast =
+        document.getElementById("bamToast");
 
 
-// =========================
-// 2. FIND A RIDE BUTTON
-// =========================
+    /* =====================================================
+       CAPTAIN ELEMENT
+    ===================================================== */
 
-let findRideBtn =
-    document.getElementById("findRideBtn");
+    const captainSection =
+        document.getElementById("captain");
 
-
-findRideBtn.addEventListener("click", function () {
-
-
-    // Get user input
-
-    let pickup =
-        document.getElementById("pickup").value;
-
-    let destination =
-        document.getElementById("destination").value;
+    const captainButton =
+        captainSection
+            ? captainSection.querySelector(".captain-btn")
+            : null;
 
 
-    // Get result elements
+    /* =====================================================
+       STATE
+    ===================================================== */
 
-    let rideMessage =
-        document.getElementById("rideMessage");
+    let selectedRide = "bike";
 
-    let fareDisplay =
-        document.getElementById("fareDisplay");
+    let currentFareData = {
+        ride: "bike",
+        pickup: "",
+        drop: "",
+        distance: 0,
+        baseFare: 30,
+        perKm: 8,
+        distanceFare: 0,
+        totalFare: 30
+    };
 
 
-    // =========================
-    // CHECK EMPTY INPUT
-    // =========================
+    /* =====================================================
+       LOADER
+    ===================================================== */
 
-    if (
-        pickup === "" ||
-        destination === ""
+    window.addEventListener("load", () => {
+
+        setTimeout(() => {
+
+            if (loader) {
+                loader.classList.add("hidden");
+            }
+
+        }, 700);
+
+    });
+
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+    window.addEventListener("scroll", () => {
+
+        if (!navbar) return;
+
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+
+    });
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+
+    if (mobileMenuBtn && mobileMenu) {
+
+        mobileMenuBtn.addEventListener("click", () => {
+
+            mobileMenu.classList.toggle("active");
+
+        });
+
+    }
+
+
+    document
+        .querySelectorAll("#mobileMenu a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                if (mobileMenu) {
+                    mobileMenu.classList.remove("active");
+                }
+
+            });
+
+        });
+
+
+    /* =====================================================
+       SMOOTH SCROLL
+    ===================================================== */
+
+    document
+        .querySelectorAll('a[href^="#"]')
+        .forEach(link => {
+
+            link.addEventListener("click", function (e) {
+
+                const targetId =
+                    this.getAttribute("href");
+
+                if (
+                    !targetId ||
+                    targetId === "#"
+                ) {
+                    return;
+                }
+
+                const target =
+                    document.querySelector(targetId);
+
+                if (!target) return;
+
+                e.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        });
+
+
+    /* =====================================================
+       RIDE SELECTION
+    ===================================================== */
+
+    rideCards.forEach(card => {
+
+        card.addEventListener("click", (e) => {
+
+            if (
+                e.target.tagName === "BUTTON" ||
+                e.target.closest("button")
+            ) {
+                return;
+            }
+
+            selectRide(
+                card.dataset.ride
+            );
+
+        });
+
+
+        const button =
+            card.querySelector("button");
+
+        if (button) {
+
+            button.addEventListener(
+                "click",
+                (e) => {
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    selectRide(
+                        card.dataset.ride
+                    );
+
+                    const bookingSection =
+                        document.getElementById(
+                            "booking"
+                        );
+
+                    if (bookingSection) {
+
+                        bookingSection.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                    }
+
+                }
+            );
+
+        }
+
+    });
+
+
+    function selectRide(type) {
+
+        if (!rideData[type]) return;
+
+        selectedRide = type;
+
+        rideCards.forEach(card => {
+
+            card.classList.remove(
+                "selected"
+            );
+
+            if (
+                card.dataset.ride === type
+            ) {
+
+                card.classList.add(
+                    "selected"
+                );
+
+            }
+
+        });
+
+
+        calculateAndShowFare();
+
+    }
+
+
+    /* =====================================================
+       GENERATE CONSISTENT DISTANCE
+    ===================================================== */
+
+    function generateDistance(
+        pickup,
+        drop
     ) {
 
-        rideMessage.textContent =
-            "Please enter pickup and destination.";
+        const p =
+            pickup.trim().toLowerCase();
 
-        fareDisplay.textContent = "";
+        const d =
+            drop.trim().toLowerCase();
 
-        return;
+        if (!p || !d) {
+            return 0;
+        }
+
+        if (p === d) {
+            return 0.8;
+        }
+
+        const combined =
+            p + "|" + d;
+
+        let hash = 0;
+
+        for (
+            let i = 0;
+            i < combined.length;
+            i++
+        ) {
+
+            hash =
+                ((hash << 5) - hash) +
+                combined.charCodeAt(i);
+
+            hash |= 0;
+
+        }
+
+        const positiveHash =
+            Math.abs(hash);
+
+        const distance =
+            3 +
+            (positiveHash % 70) /
+            10;
+
+        return Number(
+            distance.toFixed(1)
+        );
 
     }
 
 
-    // =========================
-    // FAKE DISTANCE FOR PRACTICE
-    // =========================
+    /* =====================================================
+       CALCULATE FARE
+    ===================================================== */
 
-    let distance = 15;
+    function calculateFare(
+        type,
+        distance
+    ) {
 
+        const ride =
+            rideData[type];
 
-    // =========================
-    // FARE CALCULATION
-    // =========================
+        if (
+            !ride ||
+            distance <= 0
+        ) {
+            return null;
+        }
 
-    let farePerKm;
+        const distanceFare =
+            distance *
+            ride.perKm;
 
-    if (distance <= 10) {
+        const calculatedFare =
+            ride.baseFare +
+            distanceFare;
 
-        farePerKm = 12;
+        const totalFare =
+            Math.max(
+                ride.minFare,
+                Math.round(
+                    calculatedFare
+                )
+            );
 
-    } else {
+        return {
 
-        farePerKm = 10;
+            ride: type,
+
+            distance:
+                Number(
+                    distance.toFixed(1)
+                ),
+
+            baseFare:
+                ride.baseFare,
+
+            perKm:
+                ride.perKm,
+
+            distanceFare:
+                Math.round(
+                    distanceFare
+                ),
+
+            totalFare:
+                totalFare
+
+        };
 
     }
 
 
-    let fare =
-        distance * farePerKm;
+    /* =====================================================
+       CALCULATE + SHOW FARE
+    ===================================================== */
+
+    function calculateAndShowFare() {
+
+        if (
+            !pickupInput ||
+            !dropInput
+        ) {
+            return;
+        }
+
+        const pickup =
+            pickupInput.value.trim();
+
+        const drop =
+            dropInput.value.trim();
 
 
-    // =========================
-    // SHOW RESULT ON WEBPAGE
-    // =========================
+        if (
+            !pickup ||
+            !drop
+        ) {
 
-    rideMessage.textContent =
-        "Ride available from " +
-        pickup +
-        " to " +
-        destination;
+            currentFareData = {
+
+                ride:
+                    selectedRide,
+
+                pickup:
+                    pickup,
+
+                drop:
+                    drop,
+
+                distance:
+                    0,
+
+                baseFare:
+                    rideData[
+                        selectedRide
+                    ].baseFare,
+
+                perKm:
+                    rideData[
+                        selectedRide
+                    ].perKm,
+
+                distanceFare:
+                    0,
+
+                totalFare:
+                    rideData[
+                        selectedRide
+                    ].minFare
+
+            };
+
+            renderEmptyFare();
+
+            return;
+
+        }
 
 
-    fareDisplay.textContent =
-        "Estimated Fare: ₹" + fare;
+        if (
+            pickup.toLowerCase() ===
+            drop.toLowerCase()
+        ) {
+
+            renderInvalidFare();
+
+            return;
+
+        }
+
+
+        const distance =
+            generateDistance(
+                pickup,
+                drop
+            );
+
+        const fare =
+            calculateFare(
+                selectedRide,
+                distance
+            );
+
+        if (!fare) return;
+
+
+        currentFareData = {
+
+            ...fare,
+
+            pickup:
+                pickup,
+
+            drop:
+                drop
+
+        };
+
+
+        renderFare(fare);
+
+    }
+
+
+    /* =====================================================
+       FARE PREVIEW — EMPTY
+    ===================================================== */
+
+    function renderEmptyFare() {
+
+        if (!farePreview) return;
+
+        farePreview.innerHTML = `
+
+            <div class="fare-preview-inner">
+
+                <div class="fare-preview-top">
+
+                    <div>
+
+                        <span class="fare-label">
+                            ESTIMATED FARE
+                        </span>
+
+                        <div class="fare-price">
+                            ₹${rideData[
+                                selectedRide
+                            ].minFare}
+                        </div>
+
+                    </div>
+
+
+                    <div class="fare-ride-badge">
+
+                        ${rideData[
+                            selectedRide
+                        ].icon}
+
+                        ${rideData[
+                            selectedRide
+                        ].name}
+
+                    </div>
+
+                </div>
+
+
+                <div class="fare-status">
+
+                    Enter pickup and drop location
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       FARE PREVIEW — INVALID
+    ===================================================== */
+
+    function renderInvalidFare() {
+
+        if (!farePreview) return;
+
+        farePreview.innerHTML = `
+
+            <div class="fare-preview-inner">
+
+                <div class="fare-preview-top">
+
+                    <div>
+
+                        <span class="fare-label">
+                            ESTIMATED FARE
+                        </span>
+
+                        <div class="fare-price">
+                            --
+                        </div>
+
+                    </div>
+
+
+                    <div class="fare-ride-badge">
+
+                        ${rideData[
+                            selectedRide
+                        ].icon}
+
+                        ${rideData[
+                            selectedRide
+                        ].name}
+
+                    </div>
+
+                </div>
+
+
+                <div class="fare-status error">
+
+                    Please enter different locations
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       FARE PREVIEW — FULL BREAKDOWN
+    ===================================================== */
+
+    function renderFare(fare) {
+
+        if (!farePreview) return;
+
+        const ride =
+            rideData[fare.ride];
+
+        farePreview.innerHTML = `
+
+            <div class="fare-preview-inner">
+
+                <div class="fare-preview-top">
+
+                    <div>
+
+                        <span class="fare-label">
+                            ESTIMATED FARE
+                        </span>
+
+                        <div class="fare-price">
+                            ₹${fare.totalFare}
+                        </div>
+
+                    </div>
+
+
+                    <div class="fare-ride-badge">
+
+                        <span>
+                            ${ride.icon}
+                        </span>
+
+                        ${ride.name}
+
+                    </div>
+
+                </div>
+
+
+                <div class="fare-breakdown">
+
+                    <div class="fare-row">
+
+                        <span>
+                            Base Fare
+                        </span>
+
+                        <strong>
+                            ₹${fare.baseFare}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="fare-row">
+
+                        <span>
+                            Distance
+                        </span>
+
+                        <strong>
+                            ${fare.distance} km
+                        </strong>
+
+                    </div>
+
+
+                    <div class="fare-row">
+
+                        <span>
+                            ₹${fare.perKm}/km ×
+                            ${fare.distance} km
+                        </span>
+
+                        <strong>
+                            ₹${fare.distanceFare}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="fare-row total">
+
+                        <span>
+                            Estimated Total
+                        </span>
+
+                        <strong>
+                            ₹${fare.totalFare}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="fare-status success">
+
+                    ✓ Fare estimate ready
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       INPUT LISTENERS
+    ===================================================== */
+
+    if (pickupInput) {
+
+        pickupInput.addEventListener(
+            "input",
+            calculateAndShowFare
+        );
+
+    }
+
+
+    if (dropInput) {
+
+        dropInput.addEventListener(
+            "input",
+            calculateAndShowFare
+        );
+
+    }
+
+
+    /* =====================================================
+       BOOKING FORM
+    ===================================================== */
+
+    if (bookingForm) {
+
+        bookingForm.addEventListener(
+            "submit",
+            (e) => {
+
+                e.preventDefault();
+
+                const pickup =
+                    pickupInput
+                        ? pickupInput.value.trim()
+                        : "";
+
+                const drop =
+                    dropInput
+                        ? dropInput.value.trim()
+                        : "";
+
+
+                if (
+                    !pickup ||
+                    !drop
+                ) {
+
+                    showToast(
+                        "Pickup aur drop location enter karo.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    pickup.toLowerCase() ===
+                    drop.toLowerCase()
+                ) {
+
+                    showToast(
+                        "Pickup aur drop same nahi ho sakte.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const distance =
+                    generateDistance(
+                        pickup,
+                        drop
+                    );
+
+                const fare =
+                    calculateFare(
+                        selectedRide,
+                        distance
+                    );
+
+                if (!fare) {
+
+                    showToast(
+                        "Fare calculate nahi ho paaya.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                currentFareData = {
+
+                    ...fare,
+
+                    pickup:
+                        pickup,
+
+                    drop:
+                        drop
+
+                };
+
+
+                openBookingModal();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       OPEN BOOKING MODAL
+    ===================================================== */
+
+    function openBookingModal() {
+
+        if (!bookingModal) return;
+
+
+        if (modalPickup) {
+
+            modalPickup.textContent =
+                currentFareData.pickup;
+
+        }
+
+
+        if (modalDrop) {
+
+            modalDrop.textContent =
+                currentFareData.drop;
+
+        }
+
+
+        if (bookingMessage) {
+
+            bookingMessage.innerHTML = `
+
+                <div class="booking-confirm-summary">
+
+                    <div>
+
+                        <span>
+                            Ride
+                        </span>
+
+                        <strong>
+
+                            ${rideData[
+                                selectedRide
+                            ].icon}
+
+                            ${rideData[
+                                selectedRide
+                            ].name}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Distance
+                        </span>
+
+                        <strong>
+                            ${currentFareData.distance}
+                            km
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Fare
+                        </span>
+
+                        <strong>
+                            ₹${currentFareData.totalFare}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        bookingModal.classList.add(
+            "active"
+        );
+
+        document.body.classList.add(
+            "modal-open"
+        );
+
+    }
+
+
+    /* =====================================================
+       CLOSE BOOKING MODAL
+    ===================================================== */
+
+    function closeBookingModal() {
+
+        if (!bookingModal) return;
+
+        bookingModal.classList.remove(
+            "active"
+        );
+
+        document.body.classList.remove(
+            "modal-open"
+        );
+
+    }
+
+
+    if (modalClose) {
+
+        modalClose.addEventListener(
+            "click",
+            closeBookingModal
+        );
+
+    }
+
+
+    if (bookingModal) {
+
+        bookingModal.addEventListener(
+            "click",
+            (e) => {
+
+                if (
+                    e.target ===
+                    bookingModal
+                ) {
+
+                    closeBookingModal();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       CONFIRM BOOKING
+    ===================================================== */
+
+    if (bookingConfirmForm) {
+
+        bookingConfirmForm.addEventListener(
+            "submit",
+            (e) => {
+
+                e.preventDefault();
+
+
+                if (
+                    !currentFareData.pickup ||
+                    !currentFareData.drop
+                ) {
+
+                    showToast(
+                        "Booking information incomplete.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const booking = {
+
+                    id:
+                        "BAM" +
+                        Date.now(),
+
+                    pickup:
+                        currentFareData.pickup,
+
+                    drop:
+                        currentFareData.drop,
+
+                    ride:
+                        currentFareData.ride,
+
+                    rideName:
+                        rideData[
+                            currentFareData.ride
+                        ].name,
+
+                    distance:
+                        currentFareData.distance,
+
+                    baseFare:
+                        currentFareData.baseFare,
+
+                    perKm:
+                        currentFareData.perKm,
+
+                    fare:
+                        currentFareData.totalFare,
+
+                    status:
+                        "Confirmed",
+
+                    date:
+                        formatDate(
+                            new Date()
+                        ),
+
+                    time:
+                        formatTime(
+                            new Date()
+                        ),
+
+                    createdAt:
+                        Date.now()
+
+                };
+
+
+                saveBooking(
+                    booking
+                );
+
+                closeBookingModal();
+
+
+                if (bookingMessage) {
+                    bookingMessage.innerHTML = "";
+                }
+
+
+                showToast(
+                    `Booking confirmed! ₹${booking.fare}`,
+                    "success"
+                );
+
+
+                setTimeout(() => {
+
+                    const historySection =
+                        document.getElementById(
+                            "bookingHistory"
+                        );
+
+                    if (historySection) {
+
+                        historySection.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+
+                    }
+
+                }, 400);
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       LOCAL STORAGE — BOOKINGS
+    ===================================================== */
+
+    function getBookings() {
+
+        try {
+
+            const data =
+                localStorage.getItem(
+                    BOOKING_KEY
+                );
+
+            if (!data) {
+                return [];
+            }
+
+            return JSON.parse(
+                data
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Booking storage error:",
+                error
+            );
+
+            return [];
+
+        }
+
+    }
+
+
+    function saveBooking(
+        booking
+    ) {
+
+        const bookings =
+            getBookings();
+
+        bookings.unshift(
+            booking
+        );
+
+        localStorage.setItem(
+            BOOKING_KEY,
+            JSON.stringify(
+                bookings
+            )
+        );
+
+        renderBookingHistory();
+
+    }
+
+
+    /* =====================================================
+       RENDER BOOKING HISTORY
+    ===================================================== */
+
+    function renderBookingHistory() {
+
+        if (!bookingHistoryList) {
+            return;
+        }
+
+        const bookings =
+            getBookings();
+
+
+        if (historyCount) {
+
+            historyCount.textContent =
+                `${bookings.length} ${
+                    bookings.length === 1
+                        ? "Ride"
+                        : "Rides"
+                }`;
+
+        }
+
+
+        if (bookings.length === 0) {
+
+            bookingHistoryList.innerHTML = `
+
+                <div class="history-empty">
+
+                    <div class="history-empty-icon">
+                        🛺
+                    </div>
+
+                    <h3>
+                        No bookings yet
+                    </h3>
+
+                    <p>
+                        Your completed and confirmed rides
+                        will appear here.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        bookingHistoryList.innerHTML =
+            bookings.map(
+                booking => {
+
+                    const ride =
+                        rideData[
+                            booking.ride
+                        ] ||
+                        rideData.bike;
+
+                    return `
+
+                        <div
+                            class="history-card"
+                            data-id="${booking.id}"
+                        >
+
+                            <div class="history-card-icon">
+                                ${ride.icon}
+                            </div>
+
+
+                            <div class="history-card-main">
+
+                                <div class="history-route">
+
+                                    <div class="route-point">
+
+                                        <span
+                                            class="route-dot pickup-dot">
+                                        </span>
+
+                                        <span>
+                                            ${escapeHTML(
+                                                booking.pickup
+                                            )}
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="route-line">
+                                    </div>
+
+
+                                    <div class="route-point">
+
+                                        <span
+                                            class="route-dot drop-dot">
+                                        </span>
+
+                                        <span>
+                                            ${escapeHTML(
+                                                booking.drop
+                                            )}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="history-meta">
+
+                                    <span>
+                                        ${ride.name}
+                                    </span>
+
+                                    <span>
+                                        ${booking.distance} km
+                                    </span>
+
+                                    <span>
+                                        ${booking.date}
+                                    </span>
+
+                                    <span>
+                                        ${booking.time}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="history-card-right">
+
+                                <div class="history-fare">
+                                    ₹${booking.fare}
+                                </div>
+
+                                <span class="history-status">
+                                    ${booking.status}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            ).join("");
+
+
+        document
+            .querySelectorAll(
+                ".history-card"
+            )
+            .forEach(card => {
+
+                card.addEventListener(
+                    "click",
+                    () => {
+
+                        const id =
+                            card.dataset.id;
+
+                        openHistoryDetail(
+                            id
+                        );
+
+                    }
+                );
+
+            });
+
+    }
+
+
+    /* =====================================================
+       HISTORY DETAIL
+    ===================================================== */
+
+    function openHistoryDetail(
+        id
+    ) {
+
+        const bookings =
+            getBookings();
+
+        const booking =
+            bookings.find(
+                item =>
+                    item.id === id
+            );
+
+        if (
+            !booking ||
+            !historyDetailOverlay ||
+            !historyDetailContent
+        ) {
+            return;
+        }
+
+
+        const ride =
+            rideData[
+                booking.ride
+            ] ||
+            rideData.bike;
+
+
+        historyDetailContent.innerHTML = `
+
+            <div class="history-detail-card">
+
+                <div class="detail-ride-icon">
+                    ${ride.icon}
+                </div>
+
+
+                <h3>
+                    ${ride.name}
+                </h3>
+
+
+                <div class="detail-status">
+                    ✓ ${booking.status}
+                </div>
+
+
+                <div class="detail-route">
+
+                    <div class="detail-location">
+
+                        <span
+                            class="detail-dot pickup">
+                        </span>
+
+                        <div>
+
+                            <small>
+                                PICKUP
+                            </small>
+
+                            <strong>
+                                ${escapeHTML(
+                                    booking.pickup
+                                )}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-location">
+
+                        <span
+                            class="detail-dot drop">
+                        </span>
+
+                        <div>
+
+                            <small>
+                                DROP
+                            </small>
+
+                            <strong>
+                                ${escapeHTML(
+                                    booking.drop
+                                )}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div>
+
+                        <span>
+                            Booking ID
+                        </span>
+
+                        <strong>
+                            ${booking.id}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Date
+                        </span>
+
+                        <strong>
+                            ${booking.date}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Distance
+                        </span>
+
+                        <strong>
+                            ${booking.distance} km
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Fare
+                        </span>
+
+                        <strong>
+                            ₹${booking.fare}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-fare-breakdown">
+
+                    <div>
+
+                        <span>
+                            Base Fare
+                        </span>
+
+                        <strong>
+                            ₹${booking.baseFare}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Distance Charge
+                        </span>
+
+                        <strong>
+                            ₹${Math.round(
+                                booking.distance *
+                                booking.perKm
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            ₹${booking.fare}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="delete-booking-btn"
+                    data-delete-id="${booking.id}"
+                >
+
+                    Delete Booking
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        historyDetailOverlay.classList.add(
+            "active"
+        );
+
+        document.body.classList.add(
+            "modal-open"
+        );
+
+
+        const deleteBtn =
+            historyDetailContent
+                .querySelector(
+                    ".delete-booking-btn"
+                );
+
+        if (deleteBtn) {
+
+            deleteBtn.addEventListener(
+                "click",
+                () => {
+
+                    deleteBooking(
+                        booking.id
+                    );
+
+                    closeHistoryDetail();
+
+                }
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CLOSE HISTORY DETAIL
+    ===================================================== */
+
+    function closeHistoryDetail() {
+
+        if (!historyDetailOverlay) {
+            return;
+        }
+
+        historyDetailOverlay.classList.remove(
+            "active"
+        );
+
+        document.body.classList.remove(
+            "modal-open"
+        );
+
+    }
+
+
+    const historyCloseBtn =
+        document.querySelector(
+            ".history-detail-close"
+        );
+
+    if (historyCloseBtn) {
+
+        historyCloseBtn.addEventListener(
+            "click",
+            closeHistoryDetail
+        );
+
+    }
+
+
+    if (historyDetailOverlay) {
+
+        historyDetailOverlay.addEventListener(
+            "click",
+            (e) => {
+
+                if (
+                    e.target ===
+                    historyDetailOverlay
+                ) {
+
+                    closeHistoryDetail();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       DELETE BOOKING
+    ===================================================== */
+
+    function deleteBooking(
+        id
+    ) {
+
+        const bookings =
+            getBookings();
+
+        const updated =
+            bookings.filter(
+                booking =>
+                    booking.id !== id
+            );
+
+        localStorage.setItem(
+            BOOKING_KEY,
+            JSON.stringify(
+                updated
+            )
+        );
+
+        renderBookingHistory();
+
+        showToast(
+            "Booking deleted.",
+            "success"
+        );
+
+    }
+
+
+    /* =====================================================
+       CLEAR ALL BOOKINGS
+    ===================================================== */
+
+    window.clearBamBookings =
+        function () {
+
+            localStorage.removeItem(
+                BOOKING_KEY
+            );
+
+            renderBookingHistory();
+
+            showToast(
+                "Booking history cleared.",
+                "success"
+            );
+
+        };
+
+
+    /* =====================================================
+       LOCATION BUTTON
+    ===================================================== */
+
+    const locationBtn =
+        document.querySelector(
+            ".location-btn"
+        );
+
+    if (locationBtn) {
+
+        locationBtn.addEventListener(
+            "click",
+            () => {
+
+                if (
+                    !navigator.geolocation
+                ) {
+
+                    showToast(
+                        "Location service available nahi hai.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                showToast(
+                    "Location detect ho rahi hai...",
+                    "success"
+                );
+
+
+                navigator.geolocation.getCurrentPosition(
+
+                    position => {
+
+                        const lat =
+                            position.coords
+                                .latitude;
+
+                        const lon =
+                            position.coords
+                                .longitude;
+
+
+                        if (pickupInput) {
+
+                            pickupInput.value =
+                                `Current Location (${lat.toFixed(
+                                    4
+                                )}, ${lon.toFixed(
+                                    4
+                                )})`;
+
+                        }
+
+
+                        calculateAndShowFare();
+
+
+                        showToast(
+                            "Current location selected.",
+                            "success"
+                        );
+
+                    },
+
+
+                    () => {
+
+                        showToast(
+                            "Location permission allow karo.",
+                            "error"
+                        );
+
+                    }
+
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       CAPTAIN SYSTEM
+    ===================================================== */
+
+    if (captainButton) {
+
+        captainButton.addEventListener(
+            "click",
+            openCaptainModal
+        );
+
+    }
+
+
+    function openCaptainModal() {
+
+        /*
+         If modal already exists,
+         don't create another one.
+        */
+
+        let modal =
+            document.getElementById(
+                "captainModal"
+            );
+
+        if (!modal) {
+
+            createCaptainModal();
+
+            modal =
+                document.getElementById(
+                    "captainModal"
+                );
+
+        }
+
+        if (!modal) return;
+
+        modal.classList.add(
+            "active"
+        );
+
+        document.body.classList.add(
+            "modal-open"
+        );
+
+        const nameInput =
+            document.getElementById(
+                "captainName"
+            );
+
+        if (nameInput) {
+
+            setTimeout(() => {
+                nameInput.focus();
+            }, 100);
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CREATE CAPTAIN MODAL
+    ===================================================== */
+
+    function createCaptainModal() {
+
+        const modal =
+            document.createElement(
+                "div"
+            );
+
+        modal.id =
+            "captainModal";
+
+        modal.className =
+            "captain-modal";
+
+        modal.innerHTML = `
+
+            <div class="captain-modal-card">
+
+                <button
+                    type="button"
+                    class="captain-modal-close"
+                    id="captainModalClose"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+
+                <div class="captain-modal-header">
+
+                    <span class="section-label">
+                        BECOME A CAPTAIN
+                    </span>
+
+                    <h2>
+                        Join BAM Rides
+                    </h2>
+
+                    <p>
+                        Fill in your details and
+                        submit your captain application.
+                    </p>
+
+                </div>
+
+
+                <form
+                    id="captainForm"
+                    class="captain-form"
+                >
+
+                    <div class="captain-form-group">
+
+                        <label for="captainName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="captainName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="captain-form-group">
+
+                        <label for="captainMobile">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="captainMobile"
+                            name="mobile"
+                            placeholder="10-digit mobile number"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="captain-form-row">
+
+                        <div class="captain-form-group">
+
+                            <label for="captainVehicle">
+                                Vehicle Type
+                            </label>
+
+                            <select
+                                id="captainVehicle"
+                                name="vehicle"
+                                required
+                            >
+
+                                <option value="">
+                                    Select vehicle
+                                </option>
+
+                                <option value="Bike">
+                                    Bike
+                                </option>
+
+                                <option value="Auto">
+                                    Auto
+                                </option>
+
+                                <option value="Car">
+                                    Car
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="captain-form-group">
+
+                            <label for="captainExperience">
+                                Experience
+                            </label>
+
+                            <select
+                                id="captainExperience"
+                                name="experience"
+                                required
+                            >
+
+                                <option value="">
+                                    Select experience
+                                </option>
+
+                                <option value="Less than 1 year">
+                                    Less than 1 year
+                                </option>
+
+                                <option value="1-3 years">
+                                    1-3 years
+                                </option>
+
+                                <option value="3-5 years">
+                                    3-5 years
+                                </option>
+
+                                <option value="5+ years">
+                                    5+ years
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="captain-form-group">
+
+                        <label for="captainArea">
+                            City / Area
+                        </label>
+
+                        <input
+                            type="text"
+                            id="captainArea"
+                            name="area"
+                            placeholder="Example: Berhampur, Odisha"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div
+                        id="captainFormMessage"
+                        class="captain-form-message"
+                    >
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="captain-submit-btn"
+                    >
+                        Submit Application
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="captainSuccess"
+                    class="captain-success"
+                >
+
+                    <div class="captain-success-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        Application Submitted
+                    </h3>
+
+                    <p>
+                        Thank you for your interest in
+                        becoming a BAM Captain.
+                    </p>
+
+                    <div
+                        class="captain-application-id"
+                        id="captainApplicationId"
+                    >
+                    </div>
+
+                    <button
+                        type="button"
+                        class="captain-success-btn"
+                        id="captainSuccessClose"
+                    >
+                        Done
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        document.body.appendChild(
+            modal
+        );
+
+
+        const closeButton =
+            document.getElementById(
+                "captainModalClose"
+            );
+
+        if (closeButton) {
+
+            closeButton.addEventListener(
+                "click",
+                closeCaptainModal
+            );
+
+        }
+
+
+        modal.addEventListener(
+            "click",
+            (e) => {
+
+                if (
+                    e.target === modal
+                ) {
+
+                    closeCaptainModal();
+
+                }
+
+            }
+        );
+
+
+        const form =
+            document.getElementById(
+                "captainForm"
+            );
+
+        if (form) {
+
+            form.addEventListener(
+                "submit",
+                handleCaptainSubmit
+            );
+
+        }
+
+
+        const successClose =
+            document.getElementById(
+                "captainSuccessClose"
+            );
+
+        if (successClose) {
+
+            successClose.addEventListener(
+                "click",
+                closeCaptainModal
+            );
+
+        }
+
+
+        const mobileInput =
+            document.getElementById(
+                "captainMobile"
+            );
+
+        if (mobileInput) {
+
+            mobileInput.addEventListener(
+                "input",
+                () => {
+
+                    mobileInput.value =
+                        mobileInput.value
+                            .replace(/\D/g, "")
+                            .slice(0, 10);
+
+                }
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CLOSE CAPTAIN MODAL
+    ===================================================== */
+
+    function closeCaptainModal() {
+
+        const modal =
+            document.getElementById(
+                "captainModal"
+            );
+
+        if (!modal) return;
+
+        modal.classList.remove(
+            "active"
+        );
+
+        document.body.classList.remove(
+            "modal-open"
+        );
+
+    }
+
+
+    /* =====================================================
+       GET CAPTAIN APPLICATIONS
+    ===================================================== */
+
+    function getCaptainApplications() {
+
+        try {
+
+            const data =
+                localStorage.getItem(
+                    CAPTAIN_KEY
+                );
+
+            if (!data) {
+                return [];
+            }
+
+            return JSON.parse(
+                data
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Captain storage error:",
+                error
+            );
+
+            return [];
+
+        }
+
+    }
+
+
+    /* =====================================================
+       SAVE CAPTAIN APPLICATION
+    ===================================================== */
+
+    function saveCaptainApplication(
+        application
+    ) {
+
+        const applications =
+            getCaptainApplications();
+
+        applications.unshift(
+            application
+        );
+
+        localStorage.setItem(
+            CAPTAIN_KEY,
+            JSON.stringify(
+                applications
+            )
+        );
+
+    }
+
+
+    /* =====================================================
+       HANDLE CAPTAIN FORM
+    ===================================================== */
+
+    function handleCaptainSubmit(
+        e
+    ) {
+
+        e.preventDefault();
+
+
+        const nameInput =
+            document.getElementById(
+                "captainName"
+            );
+
+        const mobileInput =
+            document.getElementById(
+                "captainMobile"
+            );
+
+        const vehicleInput =
+            document.getElementById(
+                "captainVehicle"
+            );
+
+        const experienceInput =
+            document.getElementById(
+                "captainExperience"
+            );
+
+        const areaInput =
+            document.getElementById(
+                "captainArea"
+            );
+
+        const message =
+            document.getElementById(
+                "captainFormMessage"
+            );
+
+
+        const name =
+            nameInput
+                ? nameInput.value.trim()
+                : "";
+
+        const mobile =
+            mobileInput
+                ? mobileInput.value.trim()
+                : "";
+
+        const vehicle =
+            vehicleInput
+                ? vehicleInput.value
+                : "";
+
+        const experience =
+            experienceInput
+                ? experienceInput.value
+                : "";
+
+        const area =
+            areaInput
+                ? areaInput.value.trim()
+                : "";
+
+
+        /* ---------------------------------------------
+           VALIDATION
+        --------------------------------------------- */
+
+        if (
+            name.length < 3
+        ) {
+
+            setCaptainMessage(
+                message,
+                "Please enter a valid full name.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !/^[6-9]\d{9}$/.test(
+                mobile
+            )
+        ) {
+
+            setCaptainMessage(
+                message,
+                "Please enter a valid 10-digit mobile number.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!vehicle) {
+
+            setCaptainMessage(
+                message,
+                "Please select your vehicle type.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!experience) {
+
+            setCaptainMessage(
+                message,
+                "Please select your driving experience.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            area.length < 2
+        ) {
+
+            setCaptainMessage(
+                message,
+                "Please enter your city or area.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* ---------------------------------------------
+           DUPLICATE CHECK
+        --------------------------------------------- */
+
+        const applications =
+            getCaptainApplications();
+
+        const duplicate =
+            applications.find(
+                application =>
+                    application.mobile === mobile
+            );
+
+
+        if (duplicate) {
+
+            setCaptainMessage(
+                message,
+                "An application with this mobile number already exists.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* ---------------------------------------------
+           CREATE APPLICATION
+        --------------------------------------------- */
+
+        const application = {
+
+            id:
+                "CAP" +
+                Date.now(),
+
+            name:
+                name,
+
+            mobile:
+                mobile,
+
+            vehicle:
+                vehicle,
+
+            experience:
+                experience,
+
+            area:
+                area,
+
+            status:
+                "Submitted",
+
+            date:
+                formatDate(
+                    new Date()
+                ),
+
+            time:
+                formatTime(
+                    new Date()
+                ),
+
+            createdAt:
+                Date.now()
+
+        };
+
+
+        saveCaptainApplication(
+            application
+        );
+
+
+        /* ---------------------------------------------
+           SHOW SUCCESS
+        --------------------------------------------- */
+
+        const form =
+            document.getElementById(
+                "captainForm"
+            );
+
+        const success =
+            document.getElementById(
+                "captainSuccess"
+            );
+
+        const applicationId =
+            document.getElementById(
+                "captainApplicationId"
+            );
+
+
+        if (form) {
+
+            form.style.display =
+                "none";
+
+        }
+
+
+        if (message) {
+
+            message.textContent =
+                "";
+
+            message.className =
+                "captain-form-message";
+
+        }
+
+
+        if (
+            applicationId
+        ) {
+
+            applicationId.textContent =
+                `Application ID: ${application.id}`;
+
+        }
+
+
+        if (success) {
+
+            success.classList.add(
+                "show"
+            );
+
+        }
+
+
+        showToast(
+            "Captain application submitted successfully.",
+            "success"
+        );
+
+    }
+
+
+    /* =====================================================
+       CAPTAIN FORM MESSAGE
+    ===================================================== */
+
+    function setCaptainMessage(
+        element,
+        message,
+        type
+    ) {
+
+        if (!element) return;
+
+        element.textContent =
+            message;
+
+        element.className =
+            `captain-form-message ${type}`;
+
+    }
+
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+
+    function showToast(
+        message,
+        type = "success"
+    ) {
+
+        if (!bamToast) return;
+
+        bamToast.textContent =
+            message;
+
+        bamToast.className =
+            "bam-toast show " +
+            type;
+
+
+        clearTimeout(
+            showToast.timer
+        );
+
+
+        showToast.timer =
+            setTimeout(() => {
+
+                bamToast.classList.remove(
+                    "show"
+                );
+
+            }, 2800);
+
+    }
+
+
+    /* =====================================================
+       REVEAL ANIMATION
+    ===================================================== */
+
+    const revealElements =
+        document.querySelectorAll(
+            ".reveal, .section-heading, .ride-card, .why-card, .safety-card"
+        );
+
+
+    if (
+        "IntersectionObserver" in window
+    ) {
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(
+                        entry => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "visible"
+                                );
+
+                                observer.unobserve(
+                                    entry.target
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        revealElements.forEach(
+            element => {
+
+                observer.observe(
+                    element
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       ACTIVE NAV
+    ===================================================== */
+
+    const sections =
+        document.querySelectorAll(
+            "section[id]"
+        );
+
+    const navLinks =
+        document.querySelectorAll(
+            ".nav-links a"
+        );
+
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            let current =
+                "";
+
+            sections.forEach(
+                section => {
+
+                    const sectionTop =
+                        section.offsetTop -
+                        150;
+
+                    if (
+                        window.scrollY >=
+                        sectionTop
+                    ) {
+
+                        current =
+                            section.getAttribute(
+                                "id"
+                            );
+
+                    }
+
+                }
+            );
+
+
+            navLinks.forEach(
+                link => {
+
+                    link.classList.remove(
+                        "active"
+                    );
+
+
+                    const href =
+                        link.getAttribute(
+                            "href"
+                        );
+
+
+                    if (
+                        href ===
+                        `#${current}`
+                    ) {
+
+                        link.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       CURRENT YEAR
+    ===================================================== */
+
+    const yearElements =
+        document.querySelectorAll(
+            "[data-current-year]"
+        );
+
+    yearElements.forEach(
+        element => {
+
+            element.textContent =
+                new Date()
+                    .getFullYear();
+
+        }
+    );
+
+
+    /* =====================================================
+       KEYBOARD SHORTCUT
+       "/" = focus pickup input
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        (e) => {
+
+            if (
+                e.key === "/" &&
+                document.activeElement.tagName !== "INPUT" &&
+                document.activeElement.tagName !== "TEXTAREA"
+            ) {
+
+                e.preventDefault();
+
+                if (pickupInput) {
+
+                    pickupInput.focus();
+
+                }
+
+            }
+
+
+            if (
+                e.key === "Escape"
+            ) {
+
+                closeBookingModal();
+
+                closeHistoryDetail();
+
+                closeCaptainModal();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       HTML ESCAPE
+    ===================================================== */
+
+    function escapeHTML(
+        value
+    ) {
+
+        return String(
+            value
+        )
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+    /* =====================================================
+       DATE FORMAT
+    ===================================================== */
+
+    function formatDate(
+        date
+    ) {
+
+        return date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       TIME FORMAT
+    ===================================================== */
+
+    function formatTime(
+        date
+    ) {
+
+        return date.toLocaleTimeString(
+            "en-IN",
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       INITIAL LOAD
+    ===================================================== */
+
+    renderBookingHistory();
+
+    selectRide("bike");
+
+
+    console.log(
+        "%c BAM RIDES ",
+        "font-size:18px;font-weight:bold;"
+    );
+
+    console.log(
+        "Konark-inspired ride booking experience."
+    );
+
+    console.log(
+        "Captain application system ready."
+    );
 
 });

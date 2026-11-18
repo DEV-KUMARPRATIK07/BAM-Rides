@@ -5,92 +5,1783 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Odisha Ride</title>
+    <title>BAM Rides | Odisha's Local Ride</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<!-- =====================================================
+     PAGE LOADER
+===================================================== -->
 
-    <header class="navbar">
-
-        <h2>Odisha Ride</h2>
-
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">Safety</a>
-            <a href="#">About</a>
-            <a href="#">Contact</a>
-        </nav>
-
-    </header>
+<div id="pageLoader">
+    <div class="loader-inner">
+        <div class="loader-logo">BAM</div>
+        <p>Loading BAM Rides...</p>
+    </div>
+</div>
 
 
-    <!-- HERO -->
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
 
-    <main class="hero">
+<header class="navbar" id="navbar">
 
-        <div class="hero-text">
+    <div class="brand">
 
-            <h1>
-                Ride Safe.<br>
-                Ride Smart.
-            </h1>
+        <div class="brand-symbol">
+            ☀
+        </div>
 
-            <p>
-                Your trusted local ride platform for Odisha.
-            </p>
+        <div>
+            <h2>BAM Rides</h2>
+
+            <span>
+                Ride • Connect • Odisha
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- DESKTOP NAV -->
+
+    <nav class="desktop-nav">
+
+        <a href="#home" class="nav-link">
+            Home
+        </a>
+
+        <a href="#whyBam" class="nav-link">
+            Why BAM
+        </a>
+
+        <a href="#captain" class="nav-link">
+            Captains
+        </a>
+
+        <a href="#safety" class="nav-link">
+            Safety
+        </a>
+
+        <a href="#liveRides" class="nav-link">
+            Live Rides
+        </a>
+
+        <a href="#bookingHistory" class="nav-link">
+            My Bookings
+        </a>
+
+    </nav>
+
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button id="menuToggle" class="menu-toggle">
+        ☰
+    </button>
+
+</header>
+
+
+<!-- =====================================================
+     MOBILE MENU
+===================================================== -->
+
+<div id="mobileMenu" class="mobile-menu">
+
+    <a href="#home">
+        Home
+    </a>
+
+    <a href="#whyBam">
+        Why BAM
+    </a>
+
+    <a href="#captain">
+        Captains
+    </a>
+
+    <a href="#safety">
+        Safety
+    </a>
+
+    <a href="#liveRides">
+        Live Rides
+    </a>
+
+    <a href="#bookingHistory">
+        My Bookings
+    </a>
+
+</div>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<main id="home">
+
+<section class="hero">
+
+    <!-- LEFT SIDE -->
+
+    <section class="hero-text">
+
+        <span class="location-badge">
+            📍 Built for Berhampur
+        </span>
+
+
+        <h1>
+
+            Your ride.
+            <br>
+
+            <span>Our Odisha.</span>
+
+        </h1>
+
+
+        <p>
+
+            A local ride platform built around the
+            needs of Odisha's riders and passengers.
+
+        </p>
+
+
+        <div class="hero-buttons">
 
             <button id="bookRideBtn">
                 Book a Ride
             </button>
 
+
+            <button class="secondary-btn"
+                    onclick="document.getElementById('captain').scrollIntoView({behavior:'smooth'})">
+
+                Become a Captain
+
+            </button>
+
         </div>
 
 
-        <!-- BOOKING CARD -->
+        <!-- TRUST POINTS -->
+
+        <div class="trust-points">
+
+            <div>
+                <strong>✓</strong>
+                Verified Captains
+            </div>
+
+            <div>
+                <strong>✓</strong>
+                Safety First
+            </div>
+
+            <div>
+                <strong>✓</strong>
+                Local Support
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- HERO VISUAL -->
+
+    <section class="hero-visual">
 
         <div class="hero-card">
 
-            <h3>Book Your Ride</h3>
+            <div class="hero-card-top">
 
-            <input
-                id="pickup"
-                type="text"
-                placeholder="Pickup location"
-            >
+                <span>
+                    BAM RIDES
+                </span>
 
-            <input
-                id="destination"
-                type="text"
-                placeholder="Destination"
-            >
+                <span class="online">
+                    ● ONLINE
+                </span>
 
-            <button id="findRideBtn">
-                Find a Ride
-            </button>
+            </div>
 
 
-            <!-- RIDE RESULT -->
+            <div class="hero-map">
 
-            <div id="rideResult" class="ride-result">
+                <div class="map-road road-one"></div>
+                <div class="map-road road-two"></div>
+                <div class="map-road road-three"></div>
 
-                <p id="rideMessage"></p>
+                <div class="map-pin pickup-pin">
+                    📍
+                </div>
 
-                <p id="fareDisplay"></p>
+                <div class="map-pin destination-pin">
+                    📍
+                </div>
+
+                <div class="map-car">
+                    🚗
+                </div>
+
+            </div>
+
+
+            <div class="hero-trip">
+
+                <div>
+                    <span>From</span>
+                    <strong>Berhampur</strong>
+                </div>
+
+                <div>
+                    <span>To</span>
+                    <strong>Your Destination</strong>
+                </div>
 
             </div>
 
         </div>
 
-    </main>
+    </section>
+
+</section>
+
+</main>
 
 
-    <!-- JAVASCRIPT -->
 
-    <script src="script.js"></script>
+<!-- =====================================================
+     BOOKING SECTION
+===================================================== -->
+
+<section class="booking-section" id="booking">
+
+    <div class="booking-container">
+
+
+        <!-- BOOKING INFO -->
+
+        <div class="booking-info">
+
+            <span class="section-badge">
+                BOOK YOUR RIDE
+            </span>
+
+
+            <h2>
+
+                Where are you
+                <span>going today?</span>
+
+            </h2>
+
+
+            <p>
+
+                Enter your pickup and destination to find
+                the best ride option with BAM Rides.
+
+            </p>
+
+
+            <!-- LOCATION BUTTON -->
+
+            <button id="locationBtn"
+                    class="location-btn">
+
+                📍
+                <span id="locationText">
+                    Use my current location
+                </span>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- BOOKING CARD -->
+
+        <div class="booking-card">
+
+            <!-- BOOKING TABS -->
+
+            <div class="booking-tabs">
+
+                <button class="booking-tab active"
+                        data-tab="book">
+
+                    Book a Ride
+
+                </button>
+
+
+                <button class="booking-tab"
+                        data-tab="schedule">
+
+                    Schedule
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form id="bookingForm">
+
+
+                <!-- PICKUP -->
+
+                <div class="input-group">
+
+                    <label>
+                        Pickup Location
+                    </label>
+
+
+                    <div class="input-with-icon">
+
+                        <span class="input-icon pickup-icon">
+                            ●
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="pickupInput"
+                            placeholder="Enter pickup location"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DROP -->
+
+                <div class="input-group">
+
+                    <label>
+                        Destination
+                    </label>
+
+
+                    <div class="input-with-icon">
+
+                        <span class="input-icon destination-icon">
+                            ●
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="dropInput"
+                            placeholder="Where do you want to go?"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FARE PREVIEW -->
+
+                <div id="farePreview"
+                     class="fare-preview">
+
+                    <div class="fare-preview-empty">
+
+                        Enter pickup and drop to calculate fare.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FIND RIDE -->
+
+                <button
+                    type="submit"
+                    id="findRideBtn"
+                    class="find-ride-btn">
+
+                    Find a Ride →
+
+                </button>
+
+
+                <!-- SMALL SAFETY NOTE -->
+
+                <div class="safety-note">
+
+                    🔒 Your booking information is protected.
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY BAM RIDES
+===================================================== -->
+
+<section class="why-bam"
+         id="whyBam">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            WHY BAM RIDES
+        </span>
+
+
+        <h2>
+            Built around real ride problems.
+        </h2>
+
+
+        <p>
+
+            We are building BAM Rides with safety,
+            fairness and local riders in mind.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="feature-grid">
+
+
+        <!-- FEATURE 1 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🪖
+            </div>
+
+
+            <h3>
+                Two-Helmet Safety
+            </h3>
+
+
+            <p>
+
+                Passenger aur captain dono ke liye
+                helmet safety ko priority di jayegi.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🛡️
+            </div>
+
+
+            <h3>
+                Verified Captains
+            </h3>
+
+
+            <p>
+
+                Better verification system ke through
+                safer captain-partner experience.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🚨
+            </div>
+
+
+            <h3>
+                Quick SOS
+            </h3>
+
+
+            <p>
+
+                Emergency situation mein SOS ko
+                simple aur fast access ke liye design kiya gaya hai.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE 4 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔐
+            </div>
+
+
+            <h3>
+                Privacy First
+            </h3>
+
+
+            <p>
+
+                Passenger aur captain data ko
+                privacy-focused architecture ke saath handle karna.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE 5 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                💰
+            </div>
+
+
+            <h3>
+                Fair Cancellation
+            </h3>
+
+
+            <p>
+
+                Captain ke pickup ke dauran cancellation
+                jaise real-world problems ko better handle karna.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE 6 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📍
+            </div>
+
+
+            <h3>
+                Built for Odisha
+            </h3>
+
+
+            <p>
+
+                Local roads, local riders aur local
+                requirements ko dhyan mein rakhkar.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RIDE OPTIONS
+===================================================== -->
+
+<section class="rides-section"
+         id="rides">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            CHOOSE YOUR RIDE
+        </span>
+
+
+        <h2>
+            Pick the ride that fits you.
+        </h2>
+
+
+        <p>
+
+            Simple options for everyday travel
+            around Berhampur.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="rides-grid">
+
+
+        <!-- BIKE -->
+
+        <div class="ride-card"
+             data-ride="Bike">
+
+            <div class="ride-card-icon">
+                🏍️
+            </div>
+
+
+            <div class="ride-card-content">
+
+                <span class="ride-tag">
+                    FAST
+                </span>
+
+
+                <h3>
+                    BAM Bike
+                </h3>
+
+
+                <p>
+                    Fast & affordable
+                    for solo rides.
+                </p>
+
+
+                <div class="ride-price">
+                    ₹8/km
+                </div>
+
+
+                <button class="ride-select">
+                    Select Bike
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- AUTO -->
+
+        <div class="ride-card selected"
+             data-ride="Auto">
+
+            <div class="ride-card-icon">
+                🛺
+            </div>
+
+
+            <div class="ride-card-content">
+
+                <span class="ride-tag">
+                    POPULAR
+                </span>
+
+
+                <h3>
+                    BAM Auto
+                </h3>
+
+
+                <p>
+                    Comfortable everyday
+                    city ride.
+                </p>
+
+
+                <div class="ride-price">
+                    ₹12/km
+                </div>
+
+
+                <button class="ride-select">
+                    Select Auto
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CAR -->
+
+        <div class="ride-card"
+             data-ride="Car">
+
+            <div class="ride-card-icon">
+                🚗
+            </div>
+
+
+            <div class="ride-card-content">
+
+                <span class="ride-tag">
+                    COMING SOON
+                </span>
+
+
+                <h3>
+                    BAM Car
+                </h3>
+
+
+                <p>
+                    Comfortable ride for
+                    groups and families.
+                </p>
+
+
+                <div class="ride-price">
+                    ₹18/km
+                </div>
+
+
+                <button class="ride-select">
+                    Select Car
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LIVE RIDES
+===================================================== -->
+
+<section class="live-rides-section"
+         id="liveRides">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            LIVE NETWORK
+        </span>
+
+
+        <h2>
+            Rides active around
+            <span>Berhampur.</span>
+        </h2>
+
+
+        <p>
+
+            A live-style demo of the BAM ride network.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="live-rides-container">
+
+
+        <!-- LEFT -->
+
+        <div class="live-ride-info">
+
+            <div class="live-status">
+
+                <span class="live-dot"></span>
+
+                LIVE NETWORK
+
+            </div>
+
+
+            <h3>
+                Available rides nearby
+            </h3>
+
+
+            <p>
+
+                Check the current demo availability
+                of BAM rides around the city.
+
+            </p>
+
+
+            <div class="live-count">
+
+                <strong id="availableRides">
+                    12
+                </strong>
+
+                <span>
+                    rides available
+                </span>
+
+            </div>
+
+
+            <button id="refreshLiveBtn"
+                    class="refresh-live-btn">
+
+                ↻ Refresh
+
+            </button>
+
+        </div>
+
+
+
+        <!-- RIGHT -->
+
+        <div id="liveRideList"
+             class="live-ride-list">
+
+
+            <div class="live-ride-item">
+
+                <div class="live-vehicle">
+                    🏍️
+                </div>
+
+
+                <div class="live-ride-details">
+
+                    <strong>
+                        BAM Bike
+                    </strong>
+
+                    <span>
+                        2 min away • Berhampur
+                    </span>
+
+                </div>
+
+
+                <span class="live-available">
+                    Available
+                </span>
+
+            </div>
+
+
+
+            <div class="live-ride-item">
+
+                <div class="live-vehicle">
+                    🛺
+                </div>
+
+
+                <div class="live-ride-details">
+
+                    <strong>
+                        BAM Auto
+                    </strong>
+
+                    <span>
+                        4 min away • City Centre
+                    </span>
+
+                </div>
+
+
+                <span class="live-available">
+                    Available
+                </span>
+
+            </div>
+
+
+
+            <div class="live-ride-item">
+
+                <div class="live-vehicle">
+                    🚗
+                </div>
+
+
+                <div class="live-ride-details">
+
+                    <strong>
+                        BAM Car
+                    </strong>
+
+                    <span>
+                        7 min away • Berhampur
+                    </span>
+
+                </div>
+
+
+                <span class="live-available">
+                    Coming Soon
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CAPTAIN SECTION
+===================================================== -->
+
+<section class="captain-section"
+         id="captain">
+
+    <div class="captain-content">
+
+        <span class="section-label">
+            FOR CAPTAINS
+        </span>
+
+
+        <h2>
+
+            Ride with BAM.
+            <br>
+
+            Earn on your terms.
+
+        </h2>
+
+
+        <p>
+
+            Join a local ride platform built to give
+            captains better support, better opportunities
+            and a fairer riding experience.
+
+        </p>
+
+
+
+        <!-- CAPTAIN BENEFITS -->
+
+        <div class="captain-benefits">
+
+
+            <div class="captain-benefit">
+
+                <div class="benefit-icon">
+                    💰
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Better Earning Opportunities
+                    </h3>
+
+
+                    <p>
+
+                        Transparent ride earnings with
+                        incentives and bonus opportunities.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="captain-benefit">
+
+                <div class="benefit-icon">
+                    🏆
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Challenges & Bonuses
+                    </h3>
+
+
+                    <p>
+
+                        Complete ride targets and unlock
+                        additional rewards.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="captain-benefit">
+
+                <div class="benefit-icon">
+                    🛡️
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Verification & Support
+                    </h3>
+
+
+                    <p>
+
+                        Structured onboarding with
+                        dedicated captain support.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <button class="captain-btn"
+                type="button">
+
+            Become a Captain
+
+        </button>
+
+    </div>
+
+
+
+    <!-- CAPTAIN VISUAL CARD -->
+
+    <div class="captain-card">
+
+        <div class="captain-card-top">
+
+            <span>
+                BAM CAPTAIN
+            </span>
+
+
+            <span class="online">
+                ● ONLINE
+            </span>
+
+        </div>
+
+
+
+        <div class="captain-profile">
+
+            <div class="profile-avatar">
+                👤
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Captain Dashboard
+                </h3>
+
+
+                <p>
+                    Your rides. Your earnings.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="earnings-card">
+
+            <span>
+                Today's Earnings
+            </span>
+
+
+            <strong>
+                ₹1,240
+            </strong>
+
+
+            <small>
+                + ₹180 bonus
+            </small>
+
+        </div>
+
+
+
+        <div class="ride-stats">
+
+            <div>
+
+                <strong>
+                    18
+                </strong>
+
+                <span>
+                    Rides
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    4.9
+                </strong>
+
+                <span>
+                    Rating
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    96%
+                </strong>
+
+                <span>
+                    Acceptance
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SAFETY SECTION
+===================================================== -->
+
+<section class="safety-section"
+         id="safety">
+
+    <div class="section-heading">
+
+        <span class="section-badge">
+            YOUR SAFETY FIRST
+        </span>
+
+
+        <h2>
+
+            Ride with confidence.
+            <span>
+                We’ve got your back.
+            </span>
+
+        </h2>
+
+
+        <p>
+
+            Safety should never feel complicated.
+            BAM Rides is designed to make every ride safer,
+            simpler and more transparent.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="safety-grid">
+
+
+        <!-- SOS -->
+
+        <div class="safety-card sos-card">
+
+            <div class="safety-icon">
+                🚨
+            </div>
+
+
+            <h3>
+                Quick SOS
+            </h3>
+
+
+            <p>
+
+                Get emergency assistance quickly during your ride
+                with an easy-to-access SOS option.
+
+            </p>
+
+
+            <span class="safety-tag">
+                Emergency Support
+            </span>
+
+        </div>
+
+
+
+        <!-- HELMET -->
+
+        <div class="safety-card">
+
+            <div class="safety-icon">
+                🪖
+            </div>
+
+
+            <h3>
+                Two-Helmet Safety
+            </h3>
+
+
+            <p>
+
+                Captains are expected to carry helmets for both
+                the captain and the passenger.
+
+            </p>
+
+
+            <span class="safety-tag">
+                Safety First
+            </span>
+
+        </div>
+
+
+
+        <!-- LIVE LOCATION -->
+
+        <div class="safety-card">
+
+            <div class="safety-icon">
+                📍
+            </div>
+
+
+            <h3>
+                Live Ride Sharing
+            </h3>
+
+
+            <p>
+
+                Share your ride details and live trip information
+                with someone you trust.
+
+            </p>
+
+
+            <span class="safety-tag">
+                Stay Connected
+            </span>
+
+        </div>
+
+
+
+        <!-- PRIVACY -->
+
+        <div class="safety-card">
+
+            <div class="safety-icon">
+                🔐
+            </div>
+
+
+            <h3>
+                Privacy First
+            </h3>
+
+
+            <p>
+
+                Your personal information should stay protected.
+                BAM Rides is designed with privacy in mind.
+
+            </p>
+
+
+            <span class="safety-tag">
+                Privacy Focused
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BOOKING HISTORY
+===================================================== -->
+
+<section class="booking-history-section"
+         id="bookingHistory">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">
+                YOUR JOURNEY
+            </span>
+
+
+            <h2>
+                My <span>Bookings</span>
+            </h2>
+
+
+            <p>
+                All your rides, together in one place.
+            </p>
+
+        </div>
+
+
+
+        <div class="history-container">
+
+            <div class="history-header">
+
+                <div>
+
+                    <h3>
+                        Recent Trips
+                    </h3>
+
+
+                    <p>
+                        Your previous ride bookings
+                    </p>
+
+                </div>
+
+
+                <span id="historyCount">
+                    0 Rides
+                </span>
+
+            </div>
+
+
+
+            <div id="bookingHistoryList">
+
+                <div class="history-empty">
+
+                    <span>
+                        🚕
+                    </span>
+
+
+                    <h3>
+                        No rides yet
+                    </h3>
+
+
+                    <p>
+                        Your booked rides will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+
+        <div class="footer-brand">
+
+            <div class="brand">
+
+                <div class="brand-symbol">
+                    ☀
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        BAM Rides
+                    </h2>
+
+
+                    <span>
+                        Ride • Connect • Odisha
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                A local ride platform built for
+                Berhampur and Odisha.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="footer-links">
+
+            <h4>
+                Quick Links
+            </h4>
+
+
+            <a href="#home">
+                Home
+            </a>
+
+
+            <a href="#booking">
+                Book a Ride
+            </a>
+
+
+            <a href="#safety">
+                Safety
+            </a>
+
+
+            <a href="#bookingHistory">
+                My Bookings
+            </a>
+
+        </div>
+
+
+
+        <div class="footer-links">
+
+            <h4>
+                Platform
+            </h4>
+
+
+            <a href="#whyBam">
+                Why BAM
+            </a>
+
+
+            <a href="#captain">
+                Become a Captain
+            </a>
+
+
+            <a href="#liveRides">
+                Live Rides
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        <p>
+
+            ©
+            <span id="currentYear"></span>
+            BAM Rides. Built for Berhampur.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     BOOKING MODAL
+===================================================== -->
+
+<div id="bookingModal"
+     class="booking-modal">
+
+    <div class="booking-modal-card">
+
+
+        <!-- CLOSE -->
+
+        <button id="modalClose"
+                class="modal-close"
+                type="button">
+
+            ×
+
+        </button>
+
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <div class="modal-icon">
+                🚕
+            </div>
+
+
+            <div>
+
+                <span class="modal-label">
+                    BAM RIDES
+                </span>
+
+
+                <h2>
+                    Confirm Your Ride
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ROUTE -->
+
+        <div class="modal-route">
+
+            <div class="route-point">
+
+                <span class="route-dot pickup">
+                </span>
+
+
+                <div>
+
+                    <small>
+                        PICKUP
+                    </small>
+
+
+                    <strong id="modalPickup">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="route-line">
+            </div>
+
+
+
+            <div class="route-point">
+
+                <span class="route-dot destination">
+                </span>
+
+
+                <div>
+
+                    <small>
+                        DESTINATION
+                    </small>
+
+
+                    <strong id="modalDrop">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BOOKING MESSAGE -->
+
+        <div id="bookingMessage"
+             class="booking-message">
+
+            Searching for nearby drivers...
+
+        </div>
+
+
+
+        <!-- CONFIRM FORM -->
+
+        <form id="bookingConfirmForm">
+
+            <button type="submit"
+                    class="modal-confirm-btn">
+
+                Confirm & Book Ride
+
+            </button>
+
+        </form>
+
+
+
+        <p class="modal-note">
+
+            This is currently a frontend demo.
+            No real driver will be assigned.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     HISTORY DETAIL MODAL
+===================================================== -->
+
+<div id="historyDetailOverlay"
+     class="history-detail-overlay">
+
+    <div class="history-detail-card">
+
+        <button class="history-detail-close"
+                type="button">
+
+            ×
+
+        </button>
+
+
+        <div class="history-detail-icon">
+            🚕
+        </div>
+
+
+        <h2>
+            Booking Details
+        </h2>
+
+
+        <div id="historyDetailContent">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div id="bamToast">
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
 
 </body>
 
