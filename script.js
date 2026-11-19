@@ -3199,7 +3199,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(
         "Captain application system ready."
     );
-    /* =====================================================
+   /* =====================================================
    CAPTAIN APPLICATION STATUS
 ===================================================== */
 
@@ -3207,6 +3207,7 @@ const captainStatusBtn =
     document.getElementById(
         "checkCaptainStatusBtn"
     );
+
 
 if (captainStatusBtn) {
 
@@ -3246,6 +3247,10 @@ if (captainStatusIdInput) {
 }
 
 
+/* =====================================================
+   CHECK CAPTAIN APPLICATION STATUS
+===================================================== */
+
 function checkCaptainApplicationStatus() {
 
     const input =
@@ -3264,7 +3269,9 @@ function checkCaptainApplicationStatus() {
         );
 
 
-    if (!input) return;
+    if (!input) {
+        return;
+    }
 
 
     const applicationId =
@@ -3312,6 +3319,7 @@ function checkCaptainApplicationStatus() {
             localStorage.getItem(
                 CAPTAIN_KEY
             );
+
 
         if (stored) {
 
@@ -3368,6 +3376,10 @@ function checkCaptainApplicationStatus() {
 }
 
 
+/* =====================================================
+   SHOW STATUS MESSAGE
+===================================================== */
+
 function showCaptainStatusMessage(
     message,
     type = ""
@@ -3378,16 +3390,25 @@ function showCaptainStatusMessage(
             "captainStatusMessage"
         );
 
-    if (!element) return;
+
+    if (!element) {
+        return;
+    }
+
 
     element.textContent =
         message;
+
 
     element.className =
         `captain-status-message ${type}`;
 
 }
 
+
+/* =====================================================
+   RENDER CAPTAIN STATUS
+===================================================== */
 
 function renderCaptainStatus(
     application
@@ -3398,7 +3419,10 @@ function renderCaptainStatus(
             "captainStatusResult"
         );
 
-    if (!result) return;
+
+    if (!result) {
+        return;
+    }
 
 
     const applicationId =
@@ -3406,45 +3430,54 @@ function renderCaptainStatus(
             "statusApplicationId"
         );
 
+
     const captainName =
         document.getElementById(
             "statusCaptainName"
         );
+
 
     const captainMobile =
         document.getElementById(
             "statusCaptainMobile"
         );
 
+
     const captainVehicle =
         document.getElementById(
             "statusCaptainVehicle"
         );
+
 
     const captainFuel =
         document.getElementById(
             "statusCaptainFuel"
         );
 
+
     const captainExperience =
         document.getElementById(
             "statusCaptainExperience"
         );
+
 
     const captainArea =
         document.getElementById(
             "statusCaptainArea"
         );
 
+
     const submittedDate =
         document.getElementById(
             "statusSubmittedDate"
         );
 
+
     const submittedTime =
         document.getElementById(
             "statusSubmittedTime"
         );
+
 
     const badge =
         document.getElementById(
@@ -3531,8 +3564,10 @@ function renderCaptainStatus(
             application.status ||
             "Submitted";
 
+
         badge.textContent =
             status;
+
 
         badge.className =
             "captain-status-badge";
@@ -3576,6 +3611,10 @@ function renderCaptainStatus(
 }
 
 
+/* =====================================================
+   UPDATE CAPTAIN STATUS TIMELINE
+===================================================== */
+
 function updateCaptainStatusTimeline(
     status
 ) {
@@ -3584,6 +3623,7 @@ function updateCaptainStatusTimeline(
         document.querySelectorAll(
             ".status-step"
         );
+
 
     if (!steps.length) {
         return;
@@ -3597,6 +3637,10 @@ function updateCaptainStatusTimeline(
                 "active"
             );
 
+            step.classList.remove(
+                "rejected"
+            );
+
         }
     );
 
@@ -3607,6 +3651,10 @@ function updateCaptainStatusTimeline(
             "Submitted"
         ).toLowerCase();
 
+
+    /* ---------------------------------------------
+       APPROVED
+    --------------------------------------------- */
 
     if (
         normalizedStatus ===
@@ -3628,21 +3676,34 @@ function updateCaptainStatusTimeline(
     }
 
 
+    /* ---------------------------------------------
+       REJECTED
+    --------------------------------------------- */
+
     if (
         normalizedStatus ===
         "rejected"
     ) {
 
         if (steps[0]) {
+
             steps[0].classList.add(
                 "active"
             );
+
         }
 
+
         if (steps[1]) {
+
             steps[1].classList.add(
                 "active"
             );
+
+            steps[1].classList.add(
+                "rejected"
+            );
+
         }
 
         return;
@@ -3650,7 +3711,9 @@ function updateCaptainStatusTimeline(
     }
 
 
-    /* DEFAULT — SUBMITTED */
+    /* ---------------------------------------------
+       DEFAULT — SUBMITTED
+    --------------------------------------------- */
 
     if (steps[0]) {
 
@@ -3661,4 +3724,378 @@ function updateCaptainStatusTimeline(
     }
 
 }
+
+
+/* =====================================================
+   GET CAPTAIN APPLICATION BY ID
+===================================================== */
+
+function getCaptainApplicationById(
+    applicationId
+) {
+
+    if (!applicationId) {
+        return null;
+    }
+
+
+    let applications = [];
+
+
+    try {
+
+        const stored =
+            localStorage.getItem(
+                CAPTAIN_KEY
+            );
+
+
+        if (!stored) {
+            return null;
+        }
+
+
+        applications =
+            JSON.parse(
+                stored
+            );
+
+    } catch (error) {
+
+        console.error(
+            "Captain application read error:",
+            error
+        );
+
+        return null;
+
+    }
+
+
+    return applications.find(
+        application =>
+            String(
+                application.id
+            ).toLowerCase() ===
+            String(
+                applicationId
+            ).trim().toLowerCase()
+    ) || null;
+
+}
+
+
+/* =====================================================
+   UPDATE CAPTAIN APPLICATION STATUS
+===================================================== */
+
+function updateCaptainApplicationStatus(
+    applicationId,
+    newStatus
+) {
+
+    if (
+        !applicationId ||
+        !newStatus
+    ) {
+
+        return {
+            success: false,
+            message:
+                "Application ID and status are required."
+        };
+
+    }
+
+
+    const allowedStatuses = [
+        "Submitted",
+        "Approved",
+        "Rejected"
+    ];
+
+
+    const matchedStatus =
+        allowedStatuses.find(
+            status =>
+                status.toLowerCase() ===
+                String(
+                    newStatus
+                ).trim().toLowerCase()
+        );
+
+
+    if (!matchedStatus) {
+
+        return {
+            success: false,
+            message:
+                "Invalid application status."
+        };
+
+    }
+
+
+    let applications = [];
+
+
+    try {
+
+        const stored =
+            localStorage.getItem(
+                CAPTAIN_KEY
+            );
+
+
+        if (stored) {
+
+            applications =
+                JSON.parse(
+                    stored
+                );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Captain status update error:",
+            error
+        );
+
+        return {
+            success: false,
+            message:
+                "Unable to read captain applications."
+        };
+
+    }
+
+
+    const index =
+        applications.findIndex(
+            application =>
+                String(
+                    application.id
+                ).toLowerCase() ===
+                String(
+                    applicationId
+                ).trim().toLowerCase()
+        );
+
+
+    if (index === -1) {
+
+        return {
+            success: false,
+            message:
+                "Application not found."
+        };
+
+    }
+
+
+    applications[index].status =
+        matchedStatus;
+
+
+    applications[index].statusUpdatedAt =
+        Date.now();
+
+
+    applications[index].statusUpdatedDate =
+        formatDate(
+            new Date()
+        );
+
+
+    applications[index].statusUpdatedTime =
+        formatTime(
+            new Date()
+        );
+
+
+    try {
+
+        localStorage.setItem(
+            CAPTAIN_KEY,
+            JSON.stringify(
+                applications
+            )
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Captain status save error:",
+            error
+        );
+
+        return {
+            success: false,
+            message:
+                "Unable to save application status."
+        };
+
+    }
+
+
+    /*
+       If the same application is currently
+       being checked in the Captain Status
+       section, refresh the visible result.
+    */
+
+    const currentStatusId =
+        document.getElementById(
+            "captainStatusId"
+        );
+
+
+    if (
+        currentStatusId &&
+        currentStatusId.value.trim().toLowerCase() ===
+        String(
+            applicationId
+        ).trim().toLowerCase()
+    ) {
+
+        const updatedApplication =
+            applications[index];
+
+
+        renderCaptainStatus(
+            updatedApplication
+        );
+
+    }
+
+
+    return {
+        success: true,
+        message:
+            `Application ${applications[index].id} is now ${matchedStatus}.`,
+        application:
+            applications[index]
+    };
+
+}
+
+
+/* =====================================================
+   GLOBAL ADMIN STATUS FUNCTION
+   ---------------------------------------------
+   Ye function browser console ya future
+   Admin Panel se use kiya ja sakta hai.
+
+   Example:
+
+   updateCaptainApplicationStatus(
+       "CAP123456789",
+       "Approved"
+   );
+
+   or
+
+   updateCaptainApplicationStatus(
+       "CAP123456789",
+       "Rejected"
+   );
+===================================================== */
+
+window.updateCaptainApplicationStatus =
+    updateCaptainApplicationStatus;
+
+
+/* =====================================================
+   ADMIN STATUS BUTTON SUPPORT
+   ---------------------------------------------
+   Agar future Admin Panel mein buttons ko
+   ye attributes diye jayenge:
+
+   data-captain-id="CAP123"
+   data-captain-status="Approved"
+
+   to ye automatically kaam karega.
+===================================================== */
+
+const captainAdminStatusButtons =
+    document.querySelectorAll(
+        "[data-captain-status]"
+    );
+
+
+if (
+    captainAdminStatusButtons.length
+) {
+
+    captainAdminStatusButtons.forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    const applicationId =
+                        button.getAttribute(
+                            "data-captain-id"
+                        );
+
+
+                    const newStatus =
+                        button.getAttribute(
+                            "data-captain-status"
+                        );
+
+
+                    const result =
+                        updateCaptainApplicationStatus(
+                            applicationId,
+                            newStatus
+                        );
+
+
+                    if (result.success) {
+
+                        button.classList.add(
+                            "status-updated"
+                        );
+
+                    }
+
+
+                    if (
+                        typeof window.showToast ===
+                        "function"
+                    ) {
+
+                        window.showToast(
+                            result.message
+                        );
+
+                    } else {
+
+                        console.log(
+                            result.message
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FINAL CAPTAIN STATUS READY
+===================================================== */
+
+console.log(
+    "Captain application status system ready."
+);
+
 });
