@@ -4271,3 +4271,414 @@ section::after {
         rgba(212, 164, 74, 0.20);
 
 }
+/* =========================================================
+   CAPTAIN APPLICATION STATUS
+========================================================= */
+
+.captain-status-section {
+    position: relative;
+    padding: 100px 20px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(196, 145, 55, 0.10),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #211915 0%,
+            #171211 100%
+        );
+    overflow: hidden;
+}
+
+.captain-status-section::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(196, 145, 55, 0.12);
+    border-radius: 50%;
+    right: -180px;
+    top: -160px;
+    pointer-events: none;
+}
+
+.captain-status-section::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(196, 145, 55, 0.08);
+    border-radius: 50%;
+    left: -130px;
+    bottom: -130px;
+    pointer-events: none;
+}
+
+.captain-status-container {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.captain-status-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 42px;
+}
+
+.captain-status-heading h2 {
+    margin: 14px 0 12px;
+    color: #f4e4c1;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+}
+
+.captain-status-heading p {
+    margin: 0;
+    color: #bcae9c;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SEARCH BOX
+========================================================= */
+
+.captain-status-search {
+    display: flex;
+    gap: 16px;
+    align-items: end;
+    padding: 26px;
+    border: 1px solid rgba(196, 145, 55, 0.35);
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(55, 39, 30, 0.96),
+            rgba(28, 20, 17, 0.98)
+        );
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+.status-search-input {
+    flex: 1;
+}
+
+.status-search-input label {
+    display: block;
+    margin-bottom: 9px;
+    color: #d6bd8c;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.status-search-input input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid rgba(196, 145, 55, 0.25);
+    border-radius: 12px;
+    outline: none;
+    background: #181210;
+    color: #f5ead7;
+    font-size: 15px;
+}
+
+.status-search-input input::placeholder {
+    color: #75695d;
+}
+
+.status-search-input input:focus {
+    border-color: rgba(196, 145, 55, 0.75);
+    box-shadow:
+        0 0 0 3px rgba(196, 145, 55, 0.08);
+}
+
+.captain-status-btn {
+    min-height: 49px;
+    padding: 0 25px;
+    border: 1px solid #c99a4c;
+    border-radius: 12px;
+    background:
+        linear-gradient(
+            135deg,
+            #c99a4c,
+            #9e7130
+        );
+    color: #1c130d;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.captain-status-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 25px rgba(196, 145, 55, 0.25);
+}
+
+
+/* =========================================================
+   STATUS MESSAGE
+========================================================= */
+
+.captain-status-message {
+    min-height: 24px;
+    margin-top: 18px;
+    text-align: center;
+    color: #d7b675;
+    font-size: 14px;
+}
+
+.captain-status-message.error {
+    color: #e99a8d;
+}
+
+
+/* =========================================================
+   RESULT CARD
+========================================================= */
+
+.captain-status-result {
+    display: none;
+    margin-top: 22px;
+    padding: 30px;
+    border: 1px solid rgba(196, 145, 55, 0.34);
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(53, 37, 29, 0.98),
+            rgba(25, 18, 15, 0.98)
+        );
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.captain-status-result.show {
+    display: block;
+    animation: captainStatusReveal 0.35s ease;
+}
+
+@keyframes captainStatusReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(196, 145, 55, 0.16);
+}
+
+.status-result-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #9f8d78;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.status-result-top strong {
+    color: #f0d39a;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.captain-status-badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(196, 145, 55, 0.12);
+    border: 1px solid rgba(196, 145, 55, 0.35);
+    color: #d9b66f;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.captain-status-badge.approved {
+    background: rgba(65, 145, 94, 0.12);
+    border-color: rgba(65, 145, 94, 0.45);
+    color: #8ed3a3;
+}
+
+.captain-status-badge.rejected {
+    background: rgba(170, 70, 60, 0.12);
+    border-color: rgba(170, 70, 60, 0.45);
+    color: #e79a90;
+}
+
+
+/* =========================================================
+   CAPTAIN INFO
+========================================================= */
+
+.status-captain-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 26px;
+}
+
+.status-info-item {
+    padding: 16px;
+    border: 1px solid rgba(196, 145, 55, 0.12);
+    border-radius: 13px;
+    background: rgba(20, 14, 12, 0.42);
+}
+
+.status-info-item span {
+    display: block;
+    margin-bottom: 6px;
+    color: #8f8172;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.status-info-item strong {
+    display: block;
+    color: #eee0c8;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   STATUS TIMELINE
+========================================================= */
+
+.status-timeline {
+    margin-top: 30px;
+    padding: 24px;
+    border-radius: 16px;
+    background: rgba(14, 10, 8, 0.38);
+    border: 1px solid rgba(196, 145, 55, 0.10);
+}
+
+.status-step {
+    display: flex;
+    gap: 15px;
+    position: relative;
+    padding-bottom: 24px;
+}
+
+.status-step:last-child {
+    padding-bottom: 0;
+}
+
+.status-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 31px;
+    bottom: 0;
+    width: 1px;
+    background: rgba(196, 145, 55, 0.18);
+}
+
+.status-step-dot {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 145, 55, 0.35);
+    background: #211713;
+    color: #8e7d6b;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    z-index: 2;
+}
+
+.status-step.active .status-step-dot {
+    background: #a77b37;
+    border-color: #c99a4c;
+    color: #17100c;
+}
+
+.status-step strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #d9c6a7;
+    font-size: 14px;
+}
+
+.status-step span {
+    display: block;
+    color: #8f8172;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .captain-status-section {
+        padding: 75px 16px;
+    }
+
+    .captain-status-heading h2 {
+        font-size: 31px;
+    }
+
+    .captain-status-search {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+
+    .captain-status-btn {
+        width: 100%;
+    }
+
+    .captain-status-result {
+        padding: 21px;
+    }
+
+    .status-result-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .status-captain-info {
+        grid-template-columns: 1fr;
+    }
+
+    .status-timeline {
+        padding: 20px 16px;
+    }
+
+}

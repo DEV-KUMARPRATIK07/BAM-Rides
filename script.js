@@ -1882,11 +1882,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function openCaptainModal() {
 
-        /*
-         If modal already exists,
-         don't create another one.
-        */
-
         let modal =
             document.getElementById(
                 "captainModal"
@@ -2021,76 +2016,99 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
 
 
-                    <div class="captain-form-row">
+                    <!-- VEHICLE TYPE -->
 
-                        <div class="captain-form-group">
+                    <div class="captain-form-group">
 
-                            <label for="captainVehicle">
-                                Vehicle Type
-                            </label>
+                        <label for="captainVehicle">
+                            Vehicle Type
+                        </label>
 
-                            <select
-                                id="captainVehicle"
-                                name="vehicle"
-                                required
-                            >
+                        <select
+                            id="captainVehicle"
+                            name="vehicle"
+                            required
+                        >
 
-                                <option value="">
-                                    Select vehicle
-                                </option>
+                            <option value="">
+                                Select vehicle
+                            </option>
 
-                                <option value="Bike">
-                                    Bike
-                                </option>
+                            <option value="Bike">
+                                Bike
+                            </option>
 
-                                <option value="Auto">
-                                    Auto
-                                </option>
+                            <option value="Auto">
+                                Auto
+                            </option>
 
-                                <option value="Car">
-                                    Car
-                                </option>
+                            <option value="Car">
+                                Car
+                            </option>
 
-                            </select>
+                        </select>
 
-                        </div>
+                    </div>
 
 
-                        <div class="captain-form-group">
+                    <!-- FUEL TYPE -->
 
-                            <label for="captainExperience">
-                                Experience
-                            </label>
+                    <div class="captain-form-group">
 
-                            <select
-                                id="captainExperience"
-                                name="experience"
-                                required
-                            >
+                        <label for="captainFuel">
+                            Fuel Type
+                        </label>
 
-                                <option value="">
-                                    Select experience
-                                </option>
+                        <select
+                            id="captainFuel"
+                            name="fuel"
+                            required
+                        >
 
-                                <option value="Less than 1 year">
-                                    Less than 1 year
-                                </option>
+                            <option value="">
+                                Select vehicle first
+                            </option>
 
-                                <option value="1-3 years">
-                                    1-3 years
-                                </option>
+                        </select>
 
-                                <option value="3-5 years">
-                                    3-5 years
-                                </option>
+                    </div>
 
-                                <option value="5+ years">
-                                    5+ years
-                                </option>
 
-                            </select>
+                    <!-- EXPERIENCE -->
 
-                        </div>
+                    <div class="captain-form-group">
+
+                        <label for="captainExperience">
+                            Experience
+                        </label>
+
+                        <select
+                            id="captainExperience"
+                            name="experience"
+                            required
+                        >
+
+                            <option value="">
+                                Select experience
+                            </option>
+
+                            <option value="Less than 1 year">
+                                Less than 1 year
+                            </option>
+
+                            <option value="1-3 years">
+                                1-3 years
+                            </option>
+
+                            <option value="3-5 years">
+                                3-5 years
+                            </option>
+
+                            <option value="5+ years">
+                                5+ years
+                            </option>
+
+                        </select>
 
                     </div>
 
@@ -2173,6 +2191,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
+        /* =================================================
+           CLOSE BUTTON
+        ================================================= */
+
         const closeButton =
             document.getElementById(
                 "captainModalClose"
@@ -2187,6 +2209,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+
+        /* =================================================
+           OUTSIDE CLICK
+        ================================================= */
 
         modal.addEventListener(
             "click",
@@ -2204,6 +2230,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
+        /* =================================================
+           FORM SUBMIT
+        ================================================= */
+
         const form =
             document.getElementById(
                 "captainForm"
@@ -2219,6 +2249,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
+        /* =================================================
+           SUCCESS CLOSE
+        ================================================= */
+
         const successClose =
             document.getElementById(
                 "captainSuccessClose"
@@ -2233,6 +2267,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+
+        /* =================================================
+           MOBILE NUMBER ONLY
+        ================================================= */
 
         const mobileInput =
             document.getElementById(
@@ -2252,6 +2290,146 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
             );
+
+        }
+
+
+        /* =================================================
+           FUEL TYPE — VEHICLE BASED
+        ================================================= */
+
+        const vehicleInput =
+            document.getElementById(
+                "captainVehicle"
+            );
+
+        const fuelInput =
+            document.getElementById(
+                "captainFuel"
+            );
+
+        if (
+            vehicleInput &&
+            fuelInput
+        ) {
+
+            function updateFuelOptions() {
+
+                const vehicle =
+                    vehicleInput.value;
+
+                fuelInput.innerHTML = "";
+
+                const defaultOption =
+                    document.createElement(
+                        "option"
+                    );
+
+                defaultOption.value = "";
+
+                if (!vehicle) {
+
+                    defaultOption.textContent =
+                        "Select vehicle first";
+
+                    fuelInput.appendChild(
+                        defaultOption
+                    );
+
+                    fuelInput.disabled = true;
+
+                    return;
+
+                }
+
+
+                defaultOption.textContent =
+                    "Select fuel type";
+
+                fuelInput.appendChild(
+                    defaultOption
+                );
+
+
+                let options = [];
+
+
+                /* -----------------------------
+                   BIKE
+                ----------------------------- */
+
+                if (vehicle === "Bike") {
+
+                    options = [
+                        "Petrol",
+                        "EV"
+                    ];
+
+                }
+
+
+                /* -----------------------------
+                   AUTO
+                ----------------------------- */
+
+                else if (vehicle === "Auto") {
+
+                    options = [
+                        "Fuel",
+                        "EV"
+                    ];
+
+                }
+
+
+                /* -----------------------------
+                   CAR
+                ----------------------------- */
+
+                else if (vehicle === "Car") {
+
+                    options = [
+                        "Fuel",
+                        "EV"
+                    ];
+
+                }
+
+
+                options.forEach(
+                    fuel => {
+
+                        const option =
+                            document.createElement(
+                                "option"
+                            );
+
+                        option.value =
+                            fuel;
+
+                        option.textContent =
+                            fuel;
+
+                        fuelInput.appendChild(
+                            option
+                        );
+
+                    }
+                );
+
+
+                fuelInput.disabled = false;
+
+            }
+
+
+            vehicleInput.addEventListener(
+                "change",
+                updateFuelOptions
+            );
+
+
+            updateFuelOptions();
 
         }
 
@@ -2368,6 +2546,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "captainVehicle"
             );
 
+        const fuelInput =
+            document.getElementById(
+                "captainFuel"
+            );
+
         const experienceInput =
             document.getElementById(
                 "captainExperience"
@@ -2399,6 +2582,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? vehicleInput.value
                 : "";
 
+        const fuel =
+            fuelInput
+                ? fuelInput.value
+                : "";
+
         const experience =
             experienceInput
                 ? experienceInput.value
@@ -2410,9 +2598,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "";
 
 
-        /* ---------------------------------------------
+        /* =================================================
            VALIDATION
-        --------------------------------------------- */
+        ================================================= */
 
         if (
             name.length < 3
@@ -2459,6 +2647,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
+        if (!fuel) {
+
+            setCaptainMessage(
+                message,
+                "Please select your fuel type.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
         if (!experience) {
 
             setCaptainMessage(
@@ -2487,9 +2688,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ---------------------------------------------
+        /* =================================================
            DUPLICATE CHECK
-        --------------------------------------------- */
+        ================================================= */
 
         const applications =
             getCaptainApplications();
@@ -2514,9 +2715,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ---------------------------------------------
+        /* =================================================
            CREATE APPLICATION
-        --------------------------------------------- */
+        ================================================= */
 
         const application = {
 
@@ -2532,6 +2733,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             vehicle:
                 vehicle,
+
+            fuel:
+                fuel,
 
             experience:
                 experience,
@@ -2563,9 +2767,9 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
-        /* ---------------------------------------------
+        /* =================================================
            SHOW SUCCESS
-        --------------------------------------------- */
+        ================================================= */
 
         const form =
             document.getElementById(
@@ -2606,8 +2810,25 @@ document.addEventListener("DOMContentLoaded", () => {
             applicationId
         ) {
 
-            applicationId.textContent =
-                `Application ID: ${application.id}`;
+            applicationId.innerHTML = `
+
+                <strong>
+                    Application ID
+                </strong>
+
+                <br>
+
+                ${application.id}
+
+                <br><br>
+
+                <span>
+                    ${application.vehicle}
+                    •
+                    ${application.fuel}
+                </span>
+
+            `;
 
         }
 
@@ -2978,5 +3199,466 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(
         "Captain application system ready."
     );
+    /* =====================================================
+   CAPTAIN APPLICATION STATUS
+===================================================== */
 
+const captainStatusBtn =
+    document.getElementById(
+        "checkCaptainStatusBtn"
+    );
+
+if (captainStatusBtn) {
+
+    captainStatusBtn.addEventListener(
+        "click",
+        checkCaptainApplicationStatus
+    );
+
+}
+
+
+const captainStatusIdInput =
+    document.getElementById(
+        "captainStatusId"
+    );
+
+
+if (captainStatusIdInput) {
+
+    captainStatusIdInput.addEventListener(
+        "keydown",
+        (e) => {
+
+            if (
+                e.key === "Enter"
+            ) {
+
+                e.preventDefault();
+
+                checkCaptainApplicationStatus();
+
+            }
+
+        }
+    );
+
+}
+
+
+function checkCaptainApplicationStatus() {
+
+    const input =
+        document.getElementById(
+            "captainStatusId"
+        );
+
+    const message =
+        document.getElementById(
+            "captainStatusMessage"
+        );
+
+    const result =
+        document.getElementById(
+            "captainStatusResult"
+        );
+
+
+    if (!input) return;
+
+
+    const applicationId =
+        input.value.trim();
+
+
+    if (message) {
+
+        message.textContent =
+            "";
+
+        message.className =
+            "captain-status-message";
+
+    }
+
+
+    if (result) {
+
+        result.classList.remove(
+            "show"
+        );
+
+    }
+
+
+    if (!applicationId) {
+
+        showCaptainStatusMessage(
+            "Please enter your application ID.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    let applications = [];
+
+
+    try {
+
+        const stored =
+            localStorage.getItem(
+                CAPTAIN_KEY
+            );
+
+        if (stored) {
+
+            applications =
+                JSON.parse(
+                    stored
+                );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Captain status storage error:",
+            error
+        );
+
+        showCaptainStatusMessage(
+            "Unable to check application status.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const application =
+        applications.find(
+            item =>
+                String(
+                    item.id
+                ).toLowerCase() ===
+                applicationId.toLowerCase()
+        );
+
+
+    if (!application) {
+
+        showCaptainStatusMessage(
+            "Application not found. Please check your Application ID.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    renderCaptainStatus(
+        application
+    );
+
+}
+
+
+function showCaptainStatusMessage(
+    message,
+    type = ""
+) {
+
+    const element =
+        document.getElementById(
+            "captainStatusMessage"
+        );
+
+    if (!element) return;
+
+    element.textContent =
+        message;
+
+    element.className =
+        `captain-status-message ${type}`;
+
+}
+
+
+function renderCaptainStatus(
+    application
+) {
+
+    const result =
+        document.getElementById(
+            "captainStatusResult"
+        );
+
+    if (!result) return;
+
+
+    const applicationId =
+        document.getElementById(
+            "statusApplicationId"
+        );
+
+    const captainName =
+        document.getElementById(
+            "statusCaptainName"
+        );
+
+    const captainMobile =
+        document.getElementById(
+            "statusCaptainMobile"
+        );
+
+    const captainVehicle =
+        document.getElementById(
+            "statusCaptainVehicle"
+        );
+
+    const captainFuel =
+        document.getElementById(
+            "statusCaptainFuel"
+        );
+
+    const captainExperience =
+        document.getElementById(
+            "statusCaptainExperience"
+        );
+
+    const captainArea =
+        document.getElementById(
+            "statusCaptainArea"
+        );
+
+    const submittedDate =
+        document.getElementById(
+            "statusSubmittedDate"
+        );
+
+    const submittedTime =
+        document.getElementById(
+            "statusSubmittedTime"
+        );
+
+    const badge =
+        document.getElementById(
+            "statusBadge"
+        );
+
+
+    if (applicationId) {
+
+        applicationId.textContent =
+            application.id;
+
+    }
+
+
+    if (captainName) {
+
+        captainName.textContent =
+            application.name;
+
+    }
+
+
+    if (captainMobile) {
+
+        captainMobile.textContent =
+            application.mobile;
+
+    }
+
+
+    if (captainVehicle) {
+
+        captainVehicle.textContent =
+            application.vehicle;
+
+    }
+
+
+    if (captainFuel) {
+
+        captainFuel.textContent =
+            application.fuel ||
+            "Not specified";
+
+    }
+
+
+    if (captainExperience) {
+
+        captainExperience.textContent =
+            application.experience;
+
+    }
+
+
+    if (captainArea) {
+
+        captainArea.textContent =
+            application.area;
+
+    }
+
+
+    if (submittedDate) {
+
+        submittedDate.textContent =
+            application.date;
+
+    }
+
+
+    if (submittedTime) {
+
+        submittedTime.textContent =
+            application.time;
+
+    }
+
+
+    if (badge) {
+
+        const status =
+            application.status ||
+            "Submitted";
+
+        badge.textContent =
+            status;
+
+        badge.className =
+            "captain-status-badge";
+
+
+        if (
+            status.toLowerCase() ===
+            "approved"
+        ) {
+
+            badge.classList.add(
+                "approved"
+            );
+
+        }
+
+
+        if (
+            status.toLowerCase() ===
+            "rejected"
+        ) {
+
+            badge.classList.add(
+                "rejected"
+            );
+
+        }
+
+    }
+
+
+    updateCaptainStatusTimeline(
+        application.status
+    );
+
+
+    result.classList.add(
+        "show"
+    );
+
+}
+
+
+function updateCaptainStatusTimeline(
+    status
+) {
+
+    const steps =
+        document.querySelectorAll(
+            ".status-step"
+        );
+
+    if (!steps.length) {
+        return;
+    }
+
+
+    steps.forEach(
+        step => {
+
+            step.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    const normalizedStatus =
+        String(
+            status ||
+            "Submitted"
+        ).toLowerCase();
+
+
+    if (
+        normalizedStatus ===
+        "approved"
+    ) {
+
+        steps.forEach(
+            step => {
+
+                step.classList.add(
+                    "active"
+                );
+
+            }
+        );
+
+        return;
+
+    }
+
+
+    if (
+        normalizedStatus ===
+        "rejected"
+    ) {
+
+        if (steps[0]) {
+            steps[0].classList.add(
+                "active"
+            );
+        }
+
+        if (steps[1]) {
+            steps[1].classList.add(
+                "active"
+            );
+        }
+
+        return;
+
+    }
+
+
+    /* DEFAULT — SUBMITTED */
+
+    if (steps[0]) {
+
+        steps[0].classList.add(
+            "active"
+        );
+
+    }
+
+}
 });
