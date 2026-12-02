@@ -38,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-
     /* =====================================================
        DOM ELEMENTS
     ===================================================== */
@@ -103,8 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const bamToast =
         document.getElementById("bamToast");
 
-
-    /* =====================================================
+        /* =====================================================
        CAPTAIN ELEMENT
     ===================================================== */
 
@@ -115,7 +113,6 @@ document.addEventListener("DOMContentLoaded", () => {
         captainSection
             ? captainSection.querySelector(".captain-btn")
             : null;
-
 
     /* =====================================================
        STATE
@@ -134,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
         totalFare: 30
     };
 
-
     /* =====================================================
        LOADER
     ===================================================== */
@@ -150,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 700);
 
     });
-
 
     /* =====================================================
        NAVBAR
@@ -168,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     /* =====================================================
        MOBILE MENU
     ===================================================== */
@@ -183,7 +177,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     document
         .querySelectorAll("#mobileMenu a")
         .forEach(link => {
@@ -197,7 +190,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         });
-
 
     /* =====================================================
        SMOOTH SCROLL
@@ -235,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-
     /* =====================================================
        RIDE SELECTION
     ===================================================== */
@@ -256,7 +247,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         });
-
 
         const button =
             card.querySelector("button");
@@ -295,7 +285,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     function selectRide(type) {
 
         if (!rideData[type]) return;
@@ -320,11 +309,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-
         calculateAndShowFare();
 
     }
-
 
     /* =====================================================
        GENERATE CONSISTENT DISTANCE
@@ -381,7 +368,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        CALCULATE FARE
@@ -444,7 +430,6 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
     }
-
 
     /* =====================================================
        CALCULATE + SHOW FARE
@@ -511,7 +496,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         if (
             pickup.toLowerCase() ===
             drop.toLowerCase()
@@ -522,7 +506,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
 
         const distance =
             generateDistance(
@@ -538,7 +521,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!fare) return;
 
-
         currentFareData = {
 
             ...fare,
@@ -551,11 +533,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         };
 
-
         renderFare(fare);
 
     }
-
 
     /* =====================================================
        FARE PREVIEW — EMPTY
@@ -585,7 +565,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="fare-ride-badge">
 
                         ${rideData[
@@ -600,7 +579,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
-
                 <div class="fare-status">
 
                     Enter pickup and drop location
@@ -612,7 +590,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
     }
-
 
     /* =====================================================
        FARE PREVIEW — INVALID
@@ -640,7 +617,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="fare-ride-badge">
 
                         ${rideData[
@@ -655,7 +631,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
-
                 <div class="fare-status error">
 
                     Please enter different locations
@@ -667,7 +642,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
     }
-
 
     /* =====================================================
        FARE PREVIEW — FULL BREAKDOWN
@@ -698,7 +672,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="fare-ride-badge">
 
                         <span>
@@ -710,7 +683,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
 
                 </div>
-
 
                 <div class="fare-breakdown">
 
@@ -726,7 +698,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="fare-row">
 
                         <span>
@@ -738,7 +709,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </strong>
 
                     </div>
-
 
                     <div class="fare-row">
 
@@ -752,7 +722,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </strong>
 
                     </div>
-
 
                     <div class="fare-row total">
 
@@ -768,7 +737,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
-
                 <div class="fare-status success">
 
                     ✓ Fare estimate ready
@@ -780,7 +748,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
     }
-
 
     /* =====================================================
        INPUT LISTENERS
@@ -795,7 +762,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     if (dropInput) {
 
         dropInput.addEventListener(
@@ -804,7 +770,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        BOOKING FORM
@@ -858,7 +823,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
                 const distance =
                     generateDistance(
                         pickup,
@@ -882,7 +846,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
                 currentFareData = {
 
                     ...fare,
@@ -895,14 +858,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 };
 
-
                 openBookingModal();
 
             }
         );
 
     }
-
 
     /* =====================================================
        OPEN BOOKING MODAL
@@ -955,7 +916,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div>
 
                         <span>
@@ -968,7 +928,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </strong>
 
                     </div>
-
 
                     <div>
 
@@ -988,7 +947,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         bookingModal.classList.add(
             "active"
         );
@@ -998,7 +956,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        CLOSE BOOKING MODAL
@@ -1018,7 +975,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     if (modalClose) {
 
         modalClose.addEventListener(
@@ -1027,7 +983,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     if (bookingModal) {
 
@@ -1049,127 +1004,1223 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
-       CONFIRM BOOKING
-    ===================================================== */
+   RIDE LIFECYCLE
+===================================================== */
 
-    if (bookingConfirmForm) {
+const rideTrackingModal =
+    document.getElementById("rideTrackingModal");
 
-        bookingConfirmForm.addEventListener(
-            "submit",
-            (e) => {
+const rideTrackingClose =
+    document.getElementById("rideTrackingClose");
 
-                e.preventDefault();
+const trackingTitle =
+    document.getElementById("trackingTitle");
 
+const trackingPickup =
+    document.getElementById("trackingPickup");
 
-                if (
-                    !currentFareData.pickup ||
-                    !currentFareData.drop
-                ) {
+const trackingDrop =
+    document.getElementById("trackingDrop");
 
-                    showToast(
-                        "Booking information incomplete.",
-                        "error"
-                    );
+const trackingStatusMessage =
+    document.getElementById("trackingStatusMessage");
 
-                    return;
+const trackingCaptainCard =
+    document.getElementById("trackingCaptainCard");
 
-                }
+const trackingCaptainName =
+    document.getElementById("trackingCaptainName");
 
+const trackingCaptainVehicle =
+    document.getElementById("trackingCaptainVehicle");
 
-                const booking = {
+const trackingCaptainRating =
+    document.getElementById("trackingCaptainRating");
 
-                    id:
-                        "BAM" +
-                        Date.now(),
+const trackingETA =
+    document.getElementById("trackingETA");
 
-                    pickup:
-                        currentFareData.pickup,
+const trackingFare =
+    document.getElementById("trackingFare");
 
-                    drop:
-                        currentFareData.drop,
+const trackingActionBtn =
+    document.getElementById("trackingActionBtn");
 
-                    ride:
-                        currentFareData.ride,
+const lifecycleSteps =
+    document.querySelectorAll(
+        ".lifecycle-step"
+    );
 
-                    rideName:
-                        rideData[
-                            currentFareData.ride
-                        ].name,
+let activeRideLifecycle = null;
 
-                    distance:
-                        currentFareData.distance,
+/* Timers used by the frontend ride lifecycle demo.
+   They are cleared when the user manually completes a ride. */
+let rideLifecycleTimers = [];
 
-                    baseFare:
-                        currentFareData.baseFare,
+/* =====================================================
+   OPEN RIDE TRACKING
+===================================================== */
 
-                    perKm:
-                        currentFareData.perKm,
+function openRideTracking(
+    booking
+) {
 
-                    fare:
-                        currentFareData.totalFare,
+    if (!rideTrackingModal) {
+        return;
+    }
 
-                    status:
-                        "Confirmed",
+    activeRideLifecycle = {
+        bookingId:
+            booking.id,
 
-                    date:
-                        formatDate(
-                            new Date()
-                        ),
+        currentStep:
+            0,
 
-                    time:
-                        formatTime(
-                            new Date()
-                        ),
+        booking:
+            booking
+    };
 
-                    createdAt:
-                        Date.now()
+    if (trackingActionBtn) {
 
-                };
-
-
-                saveBooking(
-                    booking
-                );
-
-                closeBookingModal();
-
-
-                if (bookingMessage) {
-                    bookingMessage.innerHTML = "";
-                }
-
-
-                showToast(
-                    `Booking confirmed! ₹${booking.fare}`,
-                    "success"
-                );
-
-
-                setTimeout(() => {
-
-                    const historySection =
-                        document.getElementById(
-                            "bookingHistory"
-                        );
-
-                    if (historySection) {
-
-                        historySection.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start"
-                        });
-
-                    }
-
-                }, 400);
-
-            }
+        trackingActionBtn.disabled = false;
+        trackingActionBtn.classList.remove(
+            "completed"
         );
 
     }
 
+    if (trackingPickup) {
+
+        trackingPickup.textContent =
+            booking.pickup;
+
+    }
+
+    if (trackingDrop) {
+
+        trackingDrop.textContent =
+            booking.drop;
+
+    }
+
+    if (trackingFare) {
+
+        trackingFare.textContent =
+            `₹${booking.fare}`;
+
+    }
+
+    if (trackingCaptainCard) {
+
+        trackingCaptainCard.classList.remove(
+            "visible"
+        );
+
+    }
+
+    updateRideLifecycleStep(
+        0
+    );
+
+    rideTrackingModal.classList.add(
+        "active"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+    runRideLifecycleDemo();
+
+}
+
+/* =====================================================
+   CLOSE RIDE TRACKING
+===================================================== */
+
+function closeRideTracking() {
+
+    if (!rideTrackingModal) {
+        return;
+    }
+
+    rideTrackingModal.classList.remove(
+        "active"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+if (rideTrackingClose) {
+
+    rideTrackingClose.addEventListener(
+        "click",
+        closeRideTracking
+    );
+
+}
+
+if (rideTrackingModal) {
+
+    rideTrackingModal.addEventListener(
+        "click",
+        (e) => {
+
+            if (
+                e.target ===
+                rideTrackingModal
+            ) {
+
+                closeRideTracking();
+
+            }
+
+        }
+    );
+
+}
+
+/* =====================================================
+   UPDATE LIFECYCLE STEP
+===================================================== */
+
+function updateRideLifecycleStep(
+    step
+) {
+
+    if (activeRideLifecycle) {
+
+        activeRideLifecycle.currentStep = step;
+
+    }
+
+    lifecycleSteps.forEach(
+        (element, index) => {
+
+            element.classList.remove(
+                "active",
+                "completed"
+            );
+
+
+            if (index < step) {
+
+                element.classList.add(
+                    "completed"
+                );
+
+            }
+
+
+            if (index === step) {
+
+                element.classList.add(
+                    "active"
+                );
+
+            }
+
+        }
+    );
+
+    const stepNames = [
+        "Searching for Captain",
+        "Captain Found",
+        "Captain Arriving",
+        "Ride Started",
+        "Ride Completed"
+    ];
+
+    const statusMessages = [
+        "Finding a nearby BAM captain...",
+        "A BAM captain has accepted your ride.",
+        "Your captain is coming towards the pickup location.",
+        "Your ride has started. Have a safe journey.",
+        "Ride completed successfully."
+    ];
+
+    const buttonTexts = [
+        "Finding Captain...",
+        "Captain Found ✓",
+        "Captain Arriving...",
+        "Complete Ride ✓",
+        "Ride Completed ✓"
+    ];
+
+    if (trackingTitle) {
+
+        trackingTitle.textContent =
+            stepNames[step];
+
+    }
+
+    if (trackingStatusMessage) {
+
+        trackingStatusMessage.textContent =
+            statusMessages[step];
+
+    }
+
+    if (trackingActionBtn) {
+
+        trackingActionBtn.textContent =
+            buttonTexts[step];
+
+    }
+
+    if (
+        activeRideLifecycle &&
+        activeRideLifecycle.booking
+    ) {
+
+        updateBookingStatus(
+            activeRideLifecycle.booking.id,
+            stepNames[step]
+        );
+
+    }
+
+    /* ---------------------------------------------
+       CAPTAIN FOUND
+    --------------------------------------------- */
+
+    if (step >= 1) {
+
+        if (trackingCaptainCard) {
+
+            trackingCaptainCard.classList.add(
+                "visible"
+            );
+
+        }
+
+
+       if (trackingCaptainName) {
+
+    trackingCaptainName.textContent =
+        activeRideLifecycle.booking.captain?.name ||
+        "BAM Captain";
+
+}
+
+if (trackingCaptainVehicle) {
+
+    trackingCaptainVehicle.textContent =
+        activeRideLifecycle.booking.captain?.vehicle ||
+        "BAM Vehicle";
+
+}
+
+if (trackingCaptainRating) {
+
+    trackingCaptainRating.textContent =
+        activeRideLifecycle.booking.captain?.rating ||
+        "4.9";
+
+}
+
+    }
+
+    /* ---------------------------------------------
+       ETA
+    --------------------------------------------- */
+
+    if (trackingETA) {
+
+        if (step === 0) {
+
+            trackingETA.textContent =
+                "Searching";
+
+        }
+
+        else if (step === 1) {
+
+            trackingETA.textContent =
+                "6 min";
+
+        }
+
+        else if (step === 2) {
+
+            trackingETA.textContent =
+                "3 min";
+
+        }
+
+        else if (step === 3) {
+
+            trackingETA.textContent =
+                "On trip";
+
+        }
+
+        else {
+
+            trackingETA.textContent =
+                "Completed";
+
+        }
+
+    }
+
+}
+
+/* =====================================================
+   DEMO CAPTAIN
+===================================================== */
+
+function getDemoCaptainName(
+    rideType
+) {
+
+    const names = {
+
+        bike:
+            "Rahul Das",
+
+        auto:
+            "Sanjay Pradhan",
+
+        car:
+            "Amit Behera"
+
+    };
+
+    return (
+        names[
+            String(
+                rideType
+            ).toLowerCase()
+        ] ||
+        "BAM Captain"
+    );
+
+}
+
+function getDemoCaptainVehicle(
+    rideType
+) {
+
+    const vehicles = {
+
+        bike:
+            "BAM Bike • OD-07-XX-1234",
+
+        auto:
+            "BAM Auto • OD-07-XX-5678",
+
+        car:
+            "BAM Car • OD-07-XX-9012"
+
+    };
+
+    return (
+        vehicles[
+            String(
+                rideType
+            ).toLowerCase()
+        ] ||
+        "BAM Vehicle"
+    );
+
+}
+
+function getDemoCaptainRating() {
+
+    return "4.9";
+
+}
+
+/* =====================================================
+   UPDATE BOOKING STATUS
+===================================================== */
+
+function updateBookingStatus(
+    bookingId,
+    newStatus
+) {
+
+    let bookings =
+        getBookings();
+
+
+    const index =
+        bookings.findIndex(
+            booking =>
+                booking.id ===
+                bookingId
+        );
+
+    if (
+        index === -1
+    ) {
+
+        return;
+
+    }
+
+    bookings[index].status =
+        newStatus;
+
+
+    bookings[index].statusUpdatedAt =
+        Date.now();
+
+
+    localStorage.setItem(
+        BOOKING_KEY,
+        JSON.stringify(
+            bookings
+        )
+    );
+
+    renderBookingHistory();
+    updateAccountStats();
+
+}
+
+/* =====================================================
+   RUN RIDE LIFECYCLE DEMO
+===================================================== */
+
+function clearRideLifecycleTimers() {
+
+    rideLifecycleTimers.forEach(
+        timerId => clearTimeout(timerId)
+    );
+
+    rideLifecycleTimers = [];
+
+}
+
+function runRideLifecycleDemo() {
+
+    if (
+        !activeRideLifecycle ||
+        !activeRideLifecycle.booking
+    ) {
+
+        return;
+
+    }
+
+    clearRideLifecycleTimers();
+
+
+    const bookingId =
+        activeRideLifecycle.booking.id;
+
+
+    /* SEARCHING */
+
+    updateRideLifecycleStep(
+        0
+    );
+
+    rideLifecycleTimers.push(
+        setTimeout(() => {
+
+            if (
+                !isActiveRide(
+                    bookingId
+                )
+            ) {
+                return;
+            }
+
+            updateRideLifecycleStep(
+                1
+            );
+
+        }, 3500)
+    );
+
+    /* CAPTAIN ARRIVING */
+
+    rideLifecycleTimers.push(
+        setTimeout(() => {
+
+            if (
+                !isActiveRide(
+                    bookingId
+                )
+            ) {
+                return;
+            }
+
+            updateRideLifecycleStep(
+                2
+            );
+
+        }, 6500)
+    );
+
+    /* RIDE STARTED */
+
+    rideLifecycleTimers.push(
+        setTimeout(() => {
+
+            if (
+                !isActiveRide(
+                    bookingId
+                )
+            ) {
+                return;
+            }
+
+            updateRideLifecycleStep(
+                3
+            );
+
+        }, 10000)
+    );
+
+    /* DEMO AUTO-COMPLETE
+       This is only a frontend demo fallback.
+       Manual Complete Ride is handled below. */
+
+    rideLifecycleTimers.push(
+        setTimeout(() => {
+
+            if (
+                !isActiveRide(
+                    bookingId
+                )
+            ) {
+                return;
+            }
+
+            completeActiveRide(false);
+
+        }, 16000)
+    );
+
+}
+
+/* =====================================================
+   CHECK ACTIVE RIDE
+===================================================== */
+
+function isActiveRide(
+    bookingId
+) {
+
+    return (
+        activeRideLifecycle &&
+        activeRideLifecycle.bookingId ===
+            bookingId
+    );
+
+}
+
+/* =====================================================
+   COMPLETE RIDE
+===================================================== */
+
+function completeActiveRide(showMessage = true) {
+
+    if (
+        !activeRideLifecycle ||
+        !activeRideLifecycle.booking
+    ) {
+
+        if (showMessage) {
+
+            showToast(
+                "No active ride found.",
+                "error"
+            );
+
+        }
+
+        return false;
+
+    }
+
+    const bookingId =
+        activeRideLifecycle.booking.id;
+
+    const bookings =
+        getBookings();
+
+    const index =
+        bookings.findIndex(
+            booking =>
+                String(booking.id) ===
+                String(bookingId)
+        );
+
+
+    if (index === -1) {
+
+        if (showMessage) {
+
+            showToast(
+                "Booking could not be found.",
+                "error"
+            );
+
+        }
+
+        return false;
+
+    }
+
+    /* Stop all demo timers first so a later timeout
+       cannot change Completed back to another status. */
+
+    clearRideLifecycleTimers();
+
+
+    const completedAt =
+        Date.now();
+
+
+    bookings[index].status =
+        "Ride Completed";
+
+    bookings[index].completedAt =
+        completedAt;
+
+    bookings[index].statusUpdatedAt =
+        completedAt;
+
+
+    localStorage.setItem(
+        BOOKING_KEY,
+        JSON.stringify(
+            bookings
+        )
+    );
+
+    activeRideLifecycle.booking =
+        bookings[index];
+
+    activeRideLifecycle.currentStep =
+        4;
+
+
+    updateRideLifecycleStep(
+        4
+    );
+
+    if (trackingActionBtn) {
+
+        trackingActionBtn.textContent =
+            "Ride Completed ✓";
+
+        trackingActionBtn.disabled =
+            true;
+
+        trackingActionBtn.classList.add(
+            "completed"
+        );
+
+    }
+
+    renderBookingHistory();
+    updateAccountStats();
+
+    if (showMessage) {
+
+        showToast(
+            "Ride completed successfully.",
+            "success"
+        );
+
+    }
+
+    return true;
+
+}
+
+/* =====================================================
+   TRACKING ACTION BUTTON
+===================================================== */
+
+if (trackingActionBtn) {
+
+    trackingActionBtn.addEventListener(
+        "click",
+        () => {
+
+            if (!activeRideLifecycle) {
+
+                showToast(
+                    "No active ride found.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const currentStep =
+                Number(
+                    activeRideLifecycle.currentStep
+                );
+
+
+            if (currentStep < 3) {
+
+                showToast(
+                    "Please wait until the ride starts.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            if (currentStep === 3) {
+
+                completeActiveRide(true);
+
+                return;
+
+            }
+
+            if (currentStep === 4) {
+
+                closeRideTracking();
+
+            }
+
+        }
+    );
+
+}
+
+/* =====================================================
+   ACCOUNT / PROFILE STATS
+===================================================== */
+
+const profileName =
+    document.getElementById("profileName");
+
+const profilePhone =
+    document.getElementById("profilePhone");
+
+const profileInitial =
+    document.getElementById("profileInitial");
+
+const editProfileBtn =
+    document.getElementById("editProfileBtn");
+
+const profileModal =
+    document.getElementById("profileModal");
+
+const profileModalClose =
+    document.getElementById("profileModalClose");
+
+const profileForm =
+    document.getElementById("profileForm");
+
+const profileNameInput =
+    document.getElementById("profileNameInput");
+
+const profilePhoneInput =
+    document.getElementById("profilePhoneInput");
+
+const accountTotalRides =
+    document.getElementById("accountTotalRides");
+
+const accountCompletedRides =
+    document.getElementById("accountCompletedRides");
+
+const accountCancelledRides =
+    document.getElementById("accountCancelledRides");
+
+const PROFILE_KEY = "bamProfile";
+
+function getProfile() {
+
+    try {
+
+        const stored =
+            localStorage.getItem(
+                PROFILE_KEY
+            );
+
+        if (!stored) {
+            return {
+                name: "BAM Rider",
+                phone: "Not added"
+            };
+        }
+
+        const profile =
+            JSON.parse(stored);
+
+        return {
+            name: profile.name || "BAM Rider",
+            phone: profile.phone || "Not added"
+        };
+
+    } catch (error) {
+
+        return {
+            name: "BAM Rider",
+            phone: "Not added"
+        };
+
+    }
+
+}
+
+function renderProfile() {
+
+    const profile =
+        getProfile();
+
+
+    if (profileName) {
+        profileName.textContent =
+            profile.name;
+    }
+
+    if (profilePhone) {
+        profilePhone.textContent =
+            profile.phone;
+    }
+
+    if (profileInitial) {
+
+        const name =
+            String(profile.name || "B")
+                .trim();
+
+        profileInitial.textContent =
+            name ? name.charAt(0).toUpperCase() : "B";
+
+    }
+
+}
+
+function updateAccountStats() {
+
+    const bookings =
+        getBookings();
+
+
+    const total =
+        bookings.length;
+
+    const completed =
+        bookings.filter(
+            booking =>
+                String(booking.status || "")
+                    .toLowerCase() ===
+                "ride completed"
+        ).length;
+
+    const cancelled =
+        bookings.filter(
+            booking =>
+                String(booking.status || "")
+                    .toLowerCase() ===
+                "cancelled"
+        ).length;
+
+    if (accountTotalRides) {
+        accountTotalRides.textContent =
+            total;
+    }
+
+    if (accountCompletedRides) {
+        accountCompletedRides.textContent =
+            completed;
+    }
+
+    if (accountCancelledRides) {
+        accountCancelledRides.textContent =
+            cancelled;
+    }
+
+}
+
+function openProfileModal() {
+
+    if (!profileModal) {
+        return;
+    }
+
+    const profile =
+        getProfile();
+
+
+    if (profileNameInput) {
+        profileNameInput.value =
+            profile.name === "BAM Rider"
+                ? ""
+                : profile.name;
+    }
+
+    if (profilePhoneInput) {
+        profilePhoneInput.value =
+            profile.phone === "Not added"
+                ? ""
+                : profile.phone;
+    }
+
+    profileModal.classList.add(
+        "active"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+}
+
+function closeProfileModal() {
+
+    if (!profileModal) {
+        return;
+    }
+
+    profileModal.classList.remove(
+        "active"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+if (editProfileBtn) {
+
+    editProfileBtn.addEventListener(
+        "click",
+        openProfileModal
+    );
+
+}
+
+if (profileModalClose) {
+
+    profileModalClose.addEventListener(
+        "click",
+        closeProfileModal
+    );
+
+}
+
+if (profileModal) {
+
+    profileModal.addEventListener(
+        "click",
+        (event) => {
+
+            if (event.target === profileModal) {
+                closeProfileModal();
+            }
+
+        }
+    );
+
+}
+
+if (profileForm) {
+
+    profileForm.addEventListener(
+        "submit",
+        (event) => {
+
+            event.preventDefault();
+
+            const name =
+                profileNameInput
+                    ? profileNameInput.value.trim()
+                    : "";
+
+            const phone =
+                profilePhoneInput
+                    ? profilePhoneInput.value.trim()
+                    : "";
+
+            if (!name) {
+
+                showToast(
+                    "Please enter your name.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            localStorage.setItem(
+                PROFILE_KEY,
+                JSON.stringify({
+                    name: name,
+                    phone: phone || "Not added"
+                })
+            );
+
+            renderProfile();
+            closeProfileModal();
+
+            showToast(
+                "Profile updated successfully.",
+                "success"
+            );
+
+        }
+    );
+
+}
+
+renderProfile();
+updateAccountStats();
+
+/* =====================================================
+   CONFIRM BOOKING
+===================================================== */
+
+if (bookingConfirmForm) {
+
+    bookingConfirmForm.addEventListener(
+        "submit",
+        (e) => {
+
+            e.preventDefault();
+
+
+            if (
+                !currentFareData.pickup ||
+                !currentFareData.drop
+            ) {
+
+                showToast(
+                    "Booking information incomplete.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const assignedCaptain =
+    getAvailableApprovedCaptain(
+        currentFareData.ride
+    ) || {
+        id:
+            "CAP-" +
+            Date.now(),
+
+        name:
+            getDemoCaptainName(
+                currentFareData.ride
+            ),
+
+        vehicle:
+            getDemoCaptainVehicle(
+                currentFareData.ride
+            ),
+
+        rating:
+            getDemoCaptainRating()
+    };
+            
+            const booking = {
+
+                id:
+                    "BAM" +
+                    Date.now(),
+
+                pickup:
+                    currentFareData.pickup,
+
+                drop:
+                    currentFareData.drop,
+
+                ride:
+                    currentFareData.ride,
+
+                rideName:
+                    rideData[
+                        currentFareData.ride
+                    ].name,
+
+                distance:
+                    currentFareData.distance,
+
+                baseFare:
+                    currentFareData.baseFare,
+
+                perKm:
+                    currentFareData.perKm,
+
+                fare:
+                    currentFareData.totalFare,
+
+                status:
+                    "Searching for Captain",
+
+                date:
+                    formatDate(
+                        new Date()
+                    ),
+
+                time:
+                    formatTime(
+                        new Date()
+                    ),
+
+                createdAt:
+                Date.now(),
+
+                 paymentStatus:
+                    "Pending",
+
+     captain:
+    assignedCaptain,
+
+                 otp:
+                     null
+
+                  };
+
+            /* SAVE BOOKING */
+
+            saveBooking(
+                booking
+            );
+
+
+            /* CLOSE OLD BOOKING MODAL */
+
+            closeBookingModal();
+
+            if (bookingMessage) {
+
+                bookingMessage.innerHTML =
+                    "";
+
+            }
+
+            /* OPEN NEW RIDE TRACKING */
+
+            openRideTracking(
+                booking
+            );
+
+            showToast(
+                "Ride request sent successfully.",
+                "success"
+            );
+
+        }
+    );
+
+}
 
     /* =====================================================
        LOCAL STORAGE — BOOKINGS
@@ -1205,7 +2256,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     function saveBooking(
         booking
     ) {
@@ -1225,9 +2275,9 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         renderBookingHistory();
+        updateAccountStats();
 
     }
-
 
     /* =====================================================
        RENDER BOOKING HISTORY
@@ -1243,6 +2293,8 @@ document.addEventListener("DOMContentLoaded", () => {
             getBookings();
 
 
+        updateAccountStats();
+
         if (historyCount) {
 
             historyCount.textContent =
@@ -1253,7 +2305,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }`;
 
         }
-
 
         if (bookings.length === 0) {
 
@@ -1282,7 +2333,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         bookingHistoryList.innerHTML =
             bookings.map(
                 booking => {
@@ -1304,7 +2354,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                 ${ride.icon}
                             </div>
 
-
                             <div class="history-card-main">
 
                                 <div class="history-route">
@@ -1323,10 +2372,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                                     </div>
 
-
                                     <div class="route-line">
                                     </div>
-
 
                                     <div class="route-point">
 
@@ -1343,7 +2390,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                     </div>
 
                                 </div>
-
 
                                 <div class="history-meta">
 
@@ -1367,7 +2413,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             </div>
 
-
                             <div class="history-card-right">
 
                                 <div class="history-fare">
@@ -1386,7 +2431,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
             ).join("");
-
 
         document
             .querySelectorAll(
@@ -1411,7 +2455,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
     }
-
 
     /* =====================================================
        HISTORY DETAIL
@@ -1438,7 +2481,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-
         const ride =
             rideData[
                 booking.ride
@@ -1464,7 +2506,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     ✓ ${booking.status}
                 </div>
 
-
                 <div class="detail-route">
 
                     <div class="detail-location">
@@ -1488,7 +2529,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
 
                     </div>
-
 
                     <div class="detail-location">
 
@@ -1514,7 +2554,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
-
                 <div class="detail-grid">
 
                     <div>
@@ -1529,7 +2568,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div>
 
                         <span>
@@ -1541,7 +2579,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </strong>
 
                     </div>
-
 
                     <div>
 
@@ -1555,7 +2592,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div>
 
                         <span>
@@ -1568,10 +2604,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-                </div>
+                    <div>
 
+                         <span>
+                            Captain
+                        </span>
 
-                <div class="detail-fare-breakdown">
+                         <strong>
+                             ${booking.captain?.name || "BAM Captain"}
+                         </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span> 
+                            Vehicle 
+                        </span>
+
+                        <strong>
+                            ${booking.captain?.vehicle || "BAM Vehicle"}
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Rating
+                        </span>
+
+                        <strong>
+                            ⭐ ${booking.captain?.rating || "4.9"}
+                        </strong>
+
+                    </div>
+
+                    </div>
+
+                    <div class="detail-fare-breakdown">
 
                     <div>
 
@@ -1584,7 +2655,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </strong>
 
                     </div>
-
 
                     <div>
 
@@ -1601,7 +2671,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="detail-total">
 
                         <span>
@@ -1616,7 +2685,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </div>
 
-
                 <button
                     class="delete-booking-btn"
                     data-delete-id="${booking.id}"
@@ -1630,7 +2698,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         `;
 
-
         historyDetailOverlay.classList.add(
             "active"
         );
@@ -1638,7 +2705,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.add(
             "modal-open"
         );
-
 
         const deleteBtn =
             historyDetailContent
@@ -1665,7 +2731,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        CLOSE HISTORY DETAIL
     ===================================================== */
@@ -1686,7 +2751,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     const historyCloseBtn =
         document.querySelector(
             ".history-detail-close"
@@ -1700,7 +2764,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     if (historyDetailOverlay) {
 
@@ -1721,7 +2784,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        DELETE BOOKING
@@ -1756,7 +2818,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        CLEAR ALL BOOKINGS
     ===================================================== */
@@ -1776,7 +2837,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         };
-
 
     /* =====================================================
        LOCATION BUTTON
@@ -1806,12 +2866,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
                 showToast(
                     "Location detect ho rahi hai...",
                     "success"
                 );
-
 
                 navigator.geolocation.getCurrentPosition(
 
@@ -1825,7 +2883,6 @@ document.addEventListener("DOMContentLoaded", () => {
                             position.coords
                                 .longitude;
 
-
                         if (pickupInput) {
 
                             pickupInput.value =
@@ -1837,9 +2894,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         }
 
-
                         calculateAndShowFare();
-
 
                         showToast(
                             "Current location selected.",
@@ -1847,7 +2902,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
 
                     },
-
 
                     () => {
 
@@ -1865,7 +2919,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        CAPTAIN SYSTEM
     ===================================================== */
@@ -1878,7 +2931,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     function openCaptainModal() {
 
@@ -1923,7 +2975,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        CREATE CAPTAIN MODAL
     ===================================================== */
@@ -1954,7 +3005,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     ×
                 </button>
 
-
                 <div class="captain-modal-header">
 
                     <span class="section-label">
@@ -1971,7 +3021,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </p>
 
                 </div>
-
 
                 <form
                     id="captainForm"
@@ -1995,7 +3044,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="captain-form-group">
 
                         <label for="captainMobile">
@@ -2014,7 +3062,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         >
 
                     </div>
-
 
                     <!-- VEHICLE TYPE -->
 
@@ -2050,7 +3097,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <!-- FUEL TYPE -->
 
                     <div class="captain-form-group">
@@ -2072,7 +3118,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         </select>
 
                     </div>
-
 
                     <!-- EXPERIENCE -->
 
@@ -2112,7 +3157,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div class="captain-form-group">
 
                         <label for="captainArea">
@@ -2129,13 +3173,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     </div>
 
-
                     <div
                         id="captainFormMessage"
                         class="captain-form-message"
                     >
                     </div>
-
 
                     <button
                         type="submit"
@@ -2145,7 +3187,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </button>
 
                 </form>
-
 
                 <div
                     id="captainSuccess"
@@ -2185,11 +3226,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         `;
 
-
         document.body.appendChild(
             modal
         );
-
 
         /* =================================================
            CLOSE BUTTON
@@ -2208,7 +3247,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         }
-
 
         /* =================================================
            OUTSIDE CLICK
@@ -2229,7 +3267,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         );
 
-
         /* =================================================
            FORM SUBMIT
         ================================================= */
@@ -2248,7 +3285,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         /* =================================================
            SUCCESS CLOSE
         ================================================= */
@@ -2266,7 +3302,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         }
-
 
         /* =================================================
            MOBILE NUMBER ONLY
@@ -2292,7 +3327,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         }
-
 
         /* =================================================
            FUEL TYPE — VEHICLE BASED
@@ -2342,7 +3376,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
                 defaultOption.textContent =
                     "Select fuel type";
 
@@ -2350,9 +3383,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     defaultOption
                 );
 
-
                 let options = [];
-
 
                 /* -----------------------------
                    BIKE
@@ -2367,7 +3398,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
                 /* -----------------------------
                    AUTO
                 ----------------------------- */
@@ -2381,7 +3411,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
                 /* -----------------------------
                    CAR
                 ----------------------------- */
@@ -2394,7 +3423,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     ];
 
                 }
-
 
                 options.forEach(
                     fuel => {
@@ -2417,24 +3445,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 );
 
-
                 fuelInput.disabled = false;
 
             }
-
 
             vehicleInput.addEventListener(
                 "change",
                 updateFuelOptions
             );
 
-
             updateFuelOptions();
 
         }
 
     }
-
 
     /* =====================================================
        CLOSE CAPTAIN MODAL
@@ -2458,7 +3482,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        GET CAPTAIN APPLICATIONS
@@ -2494,6 +3517,62 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+      /* =====================================================
+   GET APPROVED CAPTAIN FOR RIDE
+===================================================== */
+
+    function getAvailableApprovedCaptain(rideType) {
+
+    const applications =
+        getCaptainApplications();
+
+    const requiredVehicle =
+        String(rideType || "").toLowerCase();
+
+    const approvedCaptain =
+        applications.find(
+            application => {
+
+                const captainStatus =
+                    String(
+                        application.status || ""
+                    ).toLowerCase();
+
+                const captainVehicle =
+                    String(
+                        application.vehicle || ""
+                    ).toLowerCase();
+
+                return (
+                    captainStatus === "approved" &&
+                    captainVehicle === requiredVehicle
+                );
+
+            }
+        );
+
+    if (!approvedCaptain) {
+
+        return null;
+
+    }
+
+    return {
+        id:
+            approvedCaptain.id,
+
+        name:
+            approvedCaptain.name,
+
+        vehicle:
+            approvedCaptain.vehicle,
+
+        rating:
+            approvedCaptain.rating ||
+            "4.9"
+    };
+
+}
 
     /* =====================================================
        SAVE CAPTAIN APPLICATION
@@ -2518,7 +3597,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        HANDLE CAPTAIN FORM
@@ -2565,7 +3643,6 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById(
                 "captainFormMessage"
             );
-
 
         const name =
             nameInput
@@ -2616,7 +3693,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         if (
             !/^[6-9]\d{9}$/.test(
                 mobile
@@ -2633,7 +3709,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         if (!vehicle) {
 
             setCaptainMessage(
@@ -2645,7 +3720,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
 
         if (!fuel) {
 
@@ -2659,7 +3733,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         if (!experience) {
 
             setCaptainMessage(
@@ -2671,7 +3744,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
 
         if (
             area.length < 2
@@ -2686,7 +3758,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
 
         /* =================================================
            DUPLICATE CHECK
@@ -2713,7 +3784,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
 
         /* =================================================
            CREATE APPLICATION
@@ -2761,11 +3831,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         };
 
-
         saveCaptainApplication(
             application
         );
-
 
         /* =================================================
            SHOW SUCCESS
@@ -2786,14 +3854,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 "captainApplicationId"
             );
 
-
         if (form) {
 
             form.style.display =
                 "none";
 
         }
-
 
         if (message) {
 
@@ -2804,7 +3870,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "captain-form-message";
 
         }
-
 
         if (
             applicationId
@@ -2832,7 +3897,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         if (success) {
 
             success.classList.add(
@@ -2841,14 +3905,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         showToast(
             "Captain application submitted successfully.",
             "success"
         );
 
     }
-
 
     /* =====================================================
        CAPTAIN FORM MESSAGE
@@ -2869,7 +3931,6 @@ document.addEventListener("DOMContentLoaded", () => {
             `captain-form-message ${type}`;
 
     }
-
 
     /* =====================================================
        TOAST
@@ -2894,7 +3955,6 @@ document.addEventListener("DOMContentLoaded", () => {
             showToast.timer
         );
 
-
         showToast.timer =
             setTimeout(() => {
 
@@ -2906,7 +3966,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        REVEAL ANIMATION
     ===================================================== */
@@ -2915,7 +3974,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll(
             ".reveal, .section-heading, .ride-card, .why-card, .safety-card"
         );
-
 
     if (
         "IntersectionObserver" in window
@@ -2951,7 +4009,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-
         revealElements.forEach(
             element => {
 
@@ -2963,7 +4020,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     /* =====================================================
        ACTIVE NAV
@@ -3009,7 +4065,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-
             navLinks.forEach(
                 link => {
 
@@ -3022,7 +4077,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         link.getAttribute(
                             "href"
                         );
-
 
                     if (
                         href ===
@@ -3040,7 +4094,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
     );
-
 
     /* =====================================================
        CURRENT YEAR
@@ -3060,7 +4113,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
     );
-
 
     /* =====================================================
        KEYBOARD SHORTCUT
@@ -3087,7 +4139,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-
             if (
                 e.key === "Escape"
             ) {
@@ -3102,7 +4153,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
     );
-
 
     /* =====================================================
        HTML ESCAPE
@@ -3138,7 +4188,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        DATE FORMAT
     ===================================================== */
@@ -3158,7 +4207,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        TIME FORMAT
     ===================================================== */
@@ -3177,7 +4225,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =====================================================
        INITIAL LOAD
     ===================================================== */
@@ -3185,7 +4232,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderBookingHistory();
 
     selectRide("bike");
-
 
     console.log(
         "%c BAM RIDES ",
@@ -3199,7 +4245,8 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(
         "Captain application system ready."
     );
-   /* =====================================================
+
+    /* =====================================================
    CAPTAIN APPLICATION STATUS
 ===================================================== */
 
@@ -3207,7 +4254,6 @@ const captainStatusBtn =
     document.getElementById(
         "checkCaptainStatusBtn"
     );
-
 
 if (captainStatusBtn) {
 
@@ -3218,12 +4264,10 @@ if (captainStatusBtn) {
 
 }
 
-
 const captainStatusIdInput =
     document.getElementById(
         "captainStatusId"
     );
-
 
 if (captainStatusIdInput) {
 
@@ -3246,7 +4290,6 @@ if (captainStatusIdInput) {
 
 }
 
-
 /* =====================================================
    CHECK CAPTAIN APPLICATION STATUS
 ===================================================== */
@@ -3268,11 +4311,9 @@ function checkCaptainApplicationStatus() {
             "captainStatusResult"
         );
 
-
     if (!input) {
         return;
     }
-
 
     const applicationId =
         input.value.trim();
@@ -3288,7 +4329,6 @@ function checkCaptainApplicationStatus() {
 
     }
 
-
     if (result) {
 
         result.classList.remove(
@@ -3296,7 +4336,6 @@ function checkCaptainApplicationStatus() {
         );
 
     }
-
 
     if (!applicationId) {
 
@@ -3309,9 +4348,7 @@ function checkCaptainApplicationStatus() {
 
     }
 
-
     let applications = [];
-
 
     try {
 
@@ -3319,7 +4356,6 @@ function checkCaptainApplicationStatus() {
             localStorage.getItem(
                 CAPTAIN_KEY
             );
-
 
         if (stored) {
 
@@ -3346,7 +4382,6 @@ function checkCaptainApplicationStatus() {
 
     }
 
-
     const application =
         applications.find(
             item =>
@@ -3355,7 +4390,6 @@ function checkCaptainApplicationStatus() {
                 ).toLowerCase() ===
                 applicationId.toLowerCase()
         );
-
 
     if (!application) {
 
@@ -3368,13 +4402,11 @@ function checkCaptainApplicationStatus() {
 
     }
 
-
     renderCaptainStatus(
         application
     );
 
 }
-
 
 /* =====================================================
    SHOW STATUS MESSAGE
@@ -3390,11 +4422,9 @@ function showCaptainStatusMessage(
             "captainStatusMessage"
         );
 
-
     if (!element) {
         return;
     }
-
 
     element.textContent =
         message;
@@ -3404,7 +4434,6 @@ function showCaptainStatusMessage(
         `captain-status-message ${type}`;
 
 }
-
 
 /* =====================================================
    RENDER CAPTAIN STATUS
@@ -3424,66 +4453,55 @@ function renderCaptainStatus(
         return;
     }
 
-
     const applicationId =
         document.getElementById(
             "statusApplicationId"
         );
-
 
     const captainName =
         document.getElementById(
             "statusCaptainName"
         );
 
-
     const captainMobile =
         document.getElementById(
             "statusCaptainMobile"
         );
-
 
     const captainVehicle =
         document.getElementById(
             "statusCaptainVehicle"
         );
 
-
     const captainFuel =
         document.getElementById(
             "statusCaptainFuel"
         );
-
 
     const captainExperience =
         document.getElementById(
             "statusCaptainExperience"
         );
 
-
     const captainArea =
         document.getElementById(
             "statusCaptainArea"
         );
-
 
     const submittedDate =
         document.getElementById(
             "statusSubmittedDate"
         );
 
-
     const submittedTime =
         document.getElementById(
             "statusSubmittedTime"
         );
 
-
     const badge =
         document.getElementById(
             "statusBadge"
         );
-
 
     if (applicationId) {
 
@@ -3492,14 +4510,12 @@ function renderCaptainStatus(
 
     }
 
-
     if (captainName) {
 
         captainName.textContent =
             application.name;
 
     }
-
 
     if (captainMobile) {
 
@@ -3508,14 +4524,12 @@ function renderCaptainStatus(
 
     }
 
-
     if (captainVehicle) {
 
         captainVehicle.textContent =
             application.vehicle;
 
     }
-
 
     if (captainFuel) {
 
@@ -3525,14 +4539,12 @@ function renderCaptainStatus(
 
     }
 
-
     if (captainExperience) {
 
         captainExperience.textContent =
             application.experience;
 
     }
-
 
     if (captainArea) {
 
@@ -3541,7 +4553,6 @@ function renderCaptainStatus(
 
     }
 
-
     if (submittedDate) {
 
         submittedDate.textContent =
@@ -3549,14 +4560,12 @@ function renderCaptainStatus(
 
     }
 
-
     if (submittedTime) {
 
         submittedTime.textContent =
             application.time;
 
     }
-
 
     if (badge) {
 
@@ -3584,7 +4593,6 @@ function renderCaptainStatus(
 
         }
 
-
         if (
             status.toLowerCase() ===
             "rejected"
@@ -3598,18 +4606,15 @@ function renderCaptainStatus(
 
     }
 
-
     updateCaptainStatusTimeline(
         application.status
     );
-
 
     result.classList.add(
         "show"
     );
 
 }
-
 
 /* =====================================================
    UPDATE CAPTAIN STATUS TIMELINE
@@ -3629,7 +4634,6 @@ function updateCaptainStatusTimeline(
         return;
     }
 
-
     steps.forEach(
         step => {
 
@@ -3644,13 +4648,11 @@ function updateCaptainStatusTimeline(
         }
     );
 
-
     const normalizedStatus =
         String(
             status ||
             "Submitted"
         ).toLowerCase();
-
 
     /* ---------------------------------------------
        APPROVED
@@ -3675,7 +4677,6 @@ function updateCaptainStatusTimeline(
 
     }
 
-
     /* ---------------------------------------------
        REJECTED
     --------------------------------------------- */
@@ -3693,7 +4694,6 @@ function updateCaptainStatusTimeline(
 
         }
 
-
         if (steps[1]) {
 
             steps[1].classList.add(
@@ -3710,7 +4710,6 @@ function updateCaptainStatusTimeline(
 
     }
 
-
     /* ---------------------------------------------
        DEFAULT — SUBMITTED
     --------------------------------------------- */
@@ -3725,7 +4724,6 @@ function updateCaptainStatusTimeline(
 
 }
 
-
 /* =====================================================
    GET CAPTAIN APPLICATION BY ID
 ===================================================== */
@@ -3738,9 +4736,7 @@ function getCaptainApplicationById(
         return null;
     }
 
-
     let applications = [];
-
 
     try {
 
@@ -3753,7 +4749,6 @@ function getCaptainApplicationById(
         if (!stored) {
             return null;
         }
-
 
         applications =
             JSON.parse(
@@ -3771,7 +4766,6 @@ function getCaptainApplicationById(
 
     }
 
-
     return applications.find(
         application =>
             String(
@@ -3783,7 +4777,6 @@ function getCaptainApplicationById(
     ) || null;
 
 }
-
 
 /* =====================================================
    UPDATE CAPTAIN APPLICATION STATUS
@@ -3807,13 +4800,11 @@ function updateCaptainApplicationStatus(
 
     }
 
-
     const allowedStatuses = [
         "Submitted",
         "Approved",
         "Rejected"
     ];
-
 
     const matchedStatus =
         allowedStatuses.find(
@@ -3823,7 +4814,6 @@ function updateCaptainApplicationStatus(
                     newStatus
                 ).trim().toLowerCase()
         );
-
 
     if (!matchedStatus) {
 
@@ -3835,9 +4825,7 @@ function updateCaptainApplicationStatus(
 
     }
 
-
     let applications = [];
-
 
     try {
 
@@ -3845,7 +4833,6 @@ function updateCaptainApplicationStatus(
             localStorage.getItem(
                 CAPTAIN_KEY
             );
-
 
         if (stored) {
 
@@ -3871,7 +4858,6 @@ function updateCaptainApplicationStatus(
 
     }
 
-
     const index =
         applications.findIndex(
             application =>
@@ -3883,7 +4869,6 @@ function updateCaptainApplicationStatus(
                 ).trim().toLowerCase()
         );
 
-
     if (index === -1) {
 
         return {
@@ -3894,26 +4879,21 @@ function updateCaptainApplicationStatus(
 
     }
 
-
     applications[index].status =
         matchedStatus;
 
-
     applications[index].statusUpdatedAt =
         Date.now();
-
 
     applications[index].statusUpdatedDate =
         formatDate(
             new Date()
         );
 
-
     applications[index].statusUpdatedTime =
         formatTime(
             new Date()
         );
-
 
     try {
 
@@ -3939,7 +4919,6 @@ function updateCaptainApplicationStatus(
 
     }
 
-
     /*
        If the same application is currently
        being checked in the Captain Status
@@ -3950,7 +4929,6 @@ function updateCaptainApplicationStatus(
         document.getElementById(
             "captainStatusId"
         );
-
 
     if (
         currentStatusId &&
@@ -3970,7 +4948,6 @@ function updateCaptainApplicationStatus(
 
     }
 
-
     return {
         success: true,
         message:
@@ -3980,7 +4957,6 @@ function updateCaptainApplicationStatus(
     };
 
 }
-
 
 /* =====================================================
    GLOBAL ADMIN STATUS FUNCTION
@@ -4006,7 +4982,6 @@ function updateCaptainApplicationStatus(
 window.updateCaptainApplicationStatus =
     updateCaptainApplicationStatus;
 
-
 /* =====================================================
    ADMIN STATUS BUTTON SUPPORT
    ---------------------------------------------
@@ -4023,7 +4998,6 @@ const captainAdminStatusButtons =
     document.querySelectorAll(
         "[data-captain-status]"
     );
-
 
 if (
     captainAdminStatusButtons.length
@@ -4047,13 +5021,11 @@ if (
                             "data-captain-status"
                         );
 
-
                     const result =
                         updateCaptainApplicationStatus(
                             applicationId,
                             newStatus
                         );
-
 
                     if (result.success) {
 
@@ -4062,7 +5034,6 @@ if (
                         );
 
                     }
-
 
                     if (
                         typeof window.showToast ===
@@ -4089,13 +5060,16 @@ if (
 
 }
 
-
 /* =====================================================
    FINAL CAPTAIN STATUS READY
 ===================================================== */
 
 console.log(
     "Captain application status system ready."
+);
+
+console.log(
+    "BAM Ride completion + account stats system ready."
 );
 
 });

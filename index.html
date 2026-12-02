@@ -73,6 +73,10 @@
             My Bookings
         </a>
 
+        <a href="#account" class="nav-link">
+            Account
+        </a>
+
     </nav>
 
 
@@ -132,7 +136,6 @@
             📍 Built for Berhampur
         </span>
 
-
         <h1>
 
             Your ride.
@@ -142,7 +145,6 @@
 
         </h1>
 
-
         <p>
 
             A local ride platform built around the
@@ -150,13 +152,11 @@
 
         </p>
 
-
         <div class="hero-buttons">
 
             <button id="bookRideBtn">
                 Book a Ride
             </button>
-
 
             <button class="secondary-btn"
                     onclick="document.getElementById('captain').scrollIntoView({behavior:'smooth'})">
@@ -166,7 +166,6 @@
             </button>
 
         </div>
-
 
         <!-- TRUST POINTS -->
 
@@ -191,8 +190,6 @@
 
     </section>
 
-
-
     <!-- HERO VISUAL -->
 
     <section class="hero-visual">
@@ -210,7 +207,6 @@
                 </span>
 
             </div>
-
 
             <div class="hero-map">
 
@@ -232,7 +228,6 @@
 
             </div>
 
-
             <div class="hero-trip">
 
                 <div>
@@ -253,6 +248,276 @@
 
 </section>
 
+<!-- =========================
+     ACCOUNT / PROFILE SECTION
+========================= -->
+
+<section id="account" class="account-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-badge">My Account</span>
+
+            <h2>
+                Your BAM Rides Profile
+            </h2>
+
+            <p>
+                Manage your profile, saved locations, safety settings
+                and ride preferences.
+            </p>
+        </div>
+
+        <div class="account-grid">
+
+            <!-- PROFILE CARD -->
+            <div class="account-card profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+                        <span id="profileInitial">P</span>
+                    </div>
+
+                    <div class="profile-info">
+                        <h3 id="profileName">
+                            BAM Passenger
+                        </h3>
+
+                        <p id="profilePhone">
+                            +91 XXXXX XXXXX
+                        </p>
+
+                        <span class="verified-badge">
+                            ✓ Mobile Verified
+                        </span>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="account-primary-btn"
+                    id="editProfileBtn">
+                    Edit Profile
+                </button>
+
+            </div>
+
+            <!-- ACCOUNT OPTIONS -->
+            <div class="account-card">
+
+                <h3>Account</h3>
+
+                <div class="account-option">
+                    <div>
+                        <span class="option-icon">👤</span>
+
+                        <div>
+                            <strong>Personal Details</strong>
+
+                            <p>
+                                Name, mobile number and profile
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="option-arrow">›</span>
+                </div>
+
+
+                <div class="account-option">
+                    <div>
+                        <span class="option-icon">📍</span>
+
+                        <div>
+                            <strong>Saved Locations</strong>
+
+                            <p>
+                                Home, work and favourite places
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="option-arrow">›</span>
+                </div>
+
+                <div class="account-option">
+                    <div>
+                        <span class="option-icon">🛡️</span>
+
+                        <div>
+                            <strong>Safety Settings</strong>
+
+                            <p>
+                                Manage your ride safety preferences
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="option-arrow">›</span>
+                </div>
+
+                <div class="account-option">
+                    <div>
+                        <span class="option-icon">🔒</span>
+
+                        <div>
+                            <strong>Privacy & Security</strong>
+
+                            <p>
+                                Manage account privacy and security
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="option-arrow">›</span>
+                </div>
+
+            </div>
+
+            <!-- RIDE SUMMARY -->
+            <div class="account-card">
+
+                <h3>Ride Activity</h3>
+
+                <div class="ride-stats">
+
+                    <div class="ride-stat">
+                        <strong id="accountTotalRides">
+                            0
+                        </strong>
+
+                        <span>Total Rides</span>
+                    </div>
+
+
+                    <div class="ride-stat">
+                        <strong id="accountCompletedRides">
+                            0
+                        </strong>
+
+                        <span>Completed</span>
+                    </div>
+
+
+                    <div class="ride-stat">
+                        <strong id="accountCancelledRides">
+                            0
+                        </strong>
+
+                        <span>Cancelled</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SAFETY -->
+            <div class="account-card safety-account-card">
+
+                <div class="safety-account-header">
+
+                    <div>
+                        <span class="option-icon">🚨</span>
+
+                        <h3>Emergency Safety</h3>
+                    </div>
+
+                    <span class="safety-status">
+                        Protected
+                    </span>
+
+                </div>
+
+                <p>
+                    Your emergency contacts and SOS preferences
+                    will be available here.
+                </p>
+
+                <button
+                    type="button"
+                    class="account-secondary-btn">
+                    Manage Safety
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     EDIT PROFILE MODAL
+========================= -->
+<div
+    id="profileModal"
+    class="profile-modal">
+
+    <div class="profile-modal-box">
+
+        <button
+            type="button"
+            class="profile-modal-close"
+            id="profileModalClose">
+            ×
+        </button>
+
+        <div class="section-heading">
+            <span class="section-badge">
+                Profile
+            </span>
+
+            <h2>
+                Edit Your Profile
+            </h2>
+        </div>
+
+        <form id="profileForm">
+
+            <div class="profile-form-group">
+
+                <label for="profileNameInput">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="profileNameInput"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required>
+
+            </div>
+
+            <div class="profile-form-group">
+
+                <label for="profilePhoneInput">
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="profilePhoneInput"
+                    placeholder="+91 XXXXX XXXXX"
+                    autocomplete="tel"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="account-primary-btn">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
 </main>
 
 <!-- =====================================================
@@ -262,7 +527,6 @@
 <section class="booking-section" id="booking">
 
     <div class="booking-container">
-
 
         <!-- BOOKING INFO -->
 
@@ -288,7 +552,6 @@
 
             </p>
 
-
             <!-- LOCATION BUTTON -->
 
             <button id="locationBtn"
@@ -302,8 +565,6 @@
             </button>
 
         </div>
-
-
 
         <!-- BOOKING CARD -->
 
@@ -320,7 +581,6 @@
 
                 </button>
 
-
                 <button class="booking-tab"
                         data-tab="schedule">
 
@@ -330,12 +590,9 @@
 
             </div>
 
-
-
             <!-- FORM -->
 
             <form id="bookingForm">
-
 
                 <!-- PICKUP -->
 
@@ -352,7 +609,6 @@
                             ●
                         </span>
 
-
                         <input
                             type="text"
                             id="pickupInput"
@@ -363,8 +619,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- DROP -->
 
@@ -381,7 +635,6 @@
                             ●
                         </span>
 
-
                         <input
                             type="text"
                             id="dropInput"
@@ -392,8 +645,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- FARE PREVIEW -->
 
@@ -408,8 +659,6 @@
 
                 </div>
 
-
-
                 <!-- FIND RIDE -->
 
                 <button
@@ -420,7 +669,6 @@
                     Find a Ride →
 
                 </button>
-
 
                 <!-- SMALL SAFETY NOTE -->
 
@@ -451,11 +699,9 @@
             WHY BAM RIDES
         </span>
 
-
         <h2>
             Built around real ride problems.
         </h2>
-
 
         <p>
 
@@ -466,10 +712,7 @@
 
     </div>
 
-
-
     <div class="feature-grid">
-
 
         <!-- FEATURE 1 -->
 
@@ -479,11 +722,9 @@
                 🪖
             </div>
 
-
             <h3>
                 Two-Helmet Safety
             </h3>
-
 
             <p>
 
@@ -494,8 +735,6 @@
 
         </div>
 
-
-
         <!-- FEATURE 2 -->
 
         <div class="feature-card">
@@ -504,11 +743,9 @@
                 🛡️
             </div>
 
-
             <h3>
                 Verified Captains
             </h3>
-
 
             <p>
 
@@ -519,8 +756,6 @@
 
         </div>
 
-
-
         <!-- FEATURE 3 -->
 
         <div class="feature-card">
@@ -529,11 +764,9 @@
                 🚨
             </div>
 
-
             <h3>
                 Quick SOS
             </h3>
-
 
             <p>
 
@@ -544,8 +777,6 @@
 
         </div>
 
-
-
         <!-- FEATURE 4 -->
 
         <div class="feature-card">
@@ -554,11 +785,9 @@
                 🔐
             </div>
 
-
             <h3>
                 Privacy First
             </h3>
-
 
             <p>
 
@@ -569,8 +798,6 @@
 
         </div>
 
-
-
         <!-- FEATURE 5 -->
 
         <div class="feature-card">
@@ -579,11 +806,9 @@
                 💰
             </div>
 
-
             <h3>
                 Fair Cancellation
             </h3>
-
 
             <p>
 
@@ -594,8 +819,6 @@
 
         </div>
 
-
-
         <!-- FEATURE 6 -->
 
         <div class="feature-card">
@@ -604,11 +827,9 @@
                 📍
             </div>
 
-
             <h3>
                 Built for Odisha
             </h3>
-
 
             <p>
 
@@ -636,11 +857,9 @@
             CHOOSE YOUR RIDE
         </span>
 
-
         <h2>
             Pick the ride that fits you.
         </h2>
-
 
         <p>
 
@@ -651,10 +870,7 @@
 
     </div>
 
-
-
     <div class="rides-grid">
-
 
         <!-- BIKE -->
 
@@ -665,29 +881,24 @@
                 🏍️
             </div>
 
-
             <div class="ride-card-content">
 
                 <span class="ride-tag">
                     FAST
                 </span>
 
-
                 <h3>
                     BAM Bike
                 </h3>
-
 
                 <p>
                     Fast & affordable
                     for solo rides.
                 </p>
 
-
                 <div class="ride-price">
                     ₹8/km
                 </div>
-
 
                 <button class="ride-select">
                     Select Bike
@@ -696,8 +907,6 @@
             </div>
 
         </div>
-
-
 
         <!-- AUTO -->
 
@@ -708,29 +917,24 @@
                 🛺
             </div>
 
-
             <div class="ride-card-content">
 
                 <span class="ride-tag">
                     POPULAR
                 </span>
 
-
                 <h3>
                     BAM Auto
                 </h3>
-
 
                 <p>
                     Comfortable everyday
                     city ride.
                 </p>
 
-
                 <div class="ride-price">
                     ₹12/km
                 </div>
-
 
                 <button class="ride-select">
                     Select Auto
@@ -739,8 +943,6 @@
             </div>
 
         </div>
-
-
 
         <!-- CAR -->
 
@@ -751,29 +953,24 @@
                 🚗
             </div>
 
-
             <div class="ride-card-content">
 
                 <span class="ride-tag">
                     COMING SOON
                 </span>
 
-
                 <h3>
                     BAM Car
                 </h3>
-
 
                 <p>
                     Comfortable ride for
                     groups and families.
                 </p>
 
-
                 <div class="ride-price">
                     ₹18/km
                 </div>
-
 
                 <button class="ride-select">
                     Select Car
@@ -800,25 +997,20 @@
             LIVE NETWORK
         </span>
 
-
         <h2>
             Rides active around
             <span>Berhampur.</span>
         </h2>
 
-
         <p>
 
-            A live-style demo of the BAM ride network.
+            A live-style demo of the BAM ride network. Hello my self pratik kumar badatya , iam from afganishtan x or elsee 
 
         </p>
 
     </div>
 
-
-
     <div class="live-rides-container">
-
 
         <!-- LEFT -->
 
@@ -832,11 +1024,9 @@
 
             </div>
 
-
             <h3>
                 Available rides nearby
             </h3>
-
 
             <p>
 
@@ -844,7 +1034,6 @@
                 of BAM rides around the city.
 
             </p>
-
 
             <div class="live-count">
 
@@ -858,7 +1047,6 @@
 
             </div>
 
-
             <button id="refreshLiveBtn"
                     class="refresh-live-btn">
 
@@ -868,20 +1056,16 @@
 
         </div>
 
-
-
         <!-- RIGHT -->
 
         <div id="liveRideList"
              class="live-ride-list">
-
 
             <div class="live-ride-item">
 
                 <div class="live-vehicle">
                     🏍️
                 </div>
-
 
                 <div class="live-ride-details">
 
@@ -895,21 +1079,17 @@
 
                 </div>
 
-
                 <span class="live-available">
                     Available
                 </span>
 
             </div>
 
-
-
             <div class="live-ride-item">
 
                 <div class="live-vehicle">
                     🛺
                 </div>
-
 
                 <div class="live-ride-details">
 
@@ -923,21 +1103,17 @@
 
                 </div>
 
-
                 <span class="live-available">
                     Available
                 </span>
 
             </div>
 
-
-
             <div class="live-ride-item">
 
                 <div class="live-vehicle">
                     🚗
                 </div>
-
 
                 <div class="live-ride-details">
 
@@ -950,7 +1126,6 @@
                     </span>
 
                 </div>
-
 
                 <span class="live-available">
                     Coming Soon
@@ -977,7 +1152,6 @@
             FOR CAPTAINS
         </span>
 
-
         <h2>
 
             Ride with BAM.
@@ -987,7 +1161,6 @@
 
         </h2>
 
-
         <p>
 
             Join a local ride platform built to give
@@ -996,12 +1169,9 @@
 
         </p>
 
-
-
         <!-- CAPTAIN BENEFITS -->
 
         <div class="captain-benefits">
-
 
             <div class="captain-benefit">
 
@@ -1009,13 +1179,11 @@
                     💰
                 </div>
 
-
                 <div>
 
                     <h3>
                         Better Earning Opportunities
                     </h3>
-
 
                     <p>
 
@@ -1028,21 +1196,17 @@
 
             </div>
 
-
-
             <div class="captain-benefit">
 
                 <div class="benefit-icon">
                     🏆
                 </div>
 
-
                 <div>
 
                     <h3>
                         Challenges & Bonuses
                     </h3>
-
 
                     <p>
 
@@ -1055,21 +1219,17 @@
 
             </div>
 
-
-
             <div class="captain-benefit">
 
                 <div class="benefit-icon">
                     🛡️
                 </div>
 
-
                 <div>
 
                     <h3>
                         Verification & Support
                     </h3>
-
 
                     <p>
 
@@ -1085,7 +1245,6 @@
         </div>
 
 
-
         <button class="captain-btn"
                 type="button">
 
@@ -1094,8 +1253,6 @@
         </button>
 
     </div>
-
-
 
     <!-- CAPTAIN VISUAL CARD -->
 
@@ -1107,14 +1264,11 @@
                 BAM CAPTAIN
             </span>
 
-
             <span class="online">
                 ● ONLINE
             </span>
 
         </div>
-
-
 
         <div class="captain-profile">
 
@@ -1122,13 +1276,11 @@
                 👤
             </div>
 
-
             <div>
 
                 <h3>
                     Captain Dashboard
                 </h3>
-
 
                 <p>
                     Your rides. Your earnings.
@@ -1138,27 +1290,21 @@
 
         </div>
 
-
-
         <div class="earnings-card">
 
             <span>
                 Today's Earnings
             </span>
 
-
             <strong>
                 ₹1,240
             </strong>
-
 
             <small>
                 + ₹180 bonus
             </small>
 
         </div>
-
-
 
         <div class="ride-stats">
 
@@ -1174,7 +1320,6 @@
 
             </div>
 
-
             <div>
 
                 <strong>
@@ -1186,7 +1331,6 @@
                 </span>
 
             </div>
-
 
             <div>
 
@@ -1209,6 +1353,7 @@
 <!-- =====================================================
      CAPTAIN APPLICATION STATUS
 ===================================================== -->
+
 <section class="captain-status-section"
          id="captainStatus">
 
@@ -1231,7 +1376,6 @@
 
         </div>
 
-
         <!-- STATUS SEARCH -->
 
         <div class="captain-status-search">
@@ -1251,7 +1395,6 @@
 
             </div>
 
-
             <button
                 type="button"
                 id="checkCaptainStatusBtn"
@@ -1262,14 +1405,12 @@
 
         </div>
 
-
         <!-- STATUS MESSAGE -->
 
         <div
             id="captainStatusMessage"
             class="captain-status-message">
         </div>
-
 
         <!-- STATUS RESULT -->
 
@@ -1290,14 +1431,12 @@
 
                 </div>
 
-
                 <div
                     id="statusBadge"
                     class="captain-status-badge">
                 </div>
 
             </div>
-
 
             <div class="status-captain-info">
 
@@ -1312,7 +1451,6 @@
 
                 </div>
 
-
                 <div class="status-info-item">
 
                     <span>
@@ -1323,7 +1461,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="status-info-item">
 
@@ -1336,7 +1473,6 @@
 
                 </div>
 
-
                 <div class="status-info-item">
 
                     <span>
@@ -1347,7 +1483,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="status-info-item">
 
@@ -1360,7 +1495,6 @@
 
                 </div>
 
-
                 <div class="status-info-item">
 
                     <span>
@@ -1372,7 +1506,6 @@
 
                 </div>
 
-
                 <div class="status-info-item">
 
                     <span>
@@ -1383,7 +1516,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="status-info-item">
 
@@ -1397,7 +1529,6 @@
                 </div>
 
             </div>
-
 
             <div class="status-timeline">
 
@@ -1421,7 +1552,6 @@
 
                 </div>
 
-
                 <div class="status-step">
 
                     <div class="status-step-dot">
@@ -1441,7 +1571,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="status-step">
 
@@ -1484,7 +1613,6 @@
             YOUR SAFETY FIRST
         </span>
 
-
         <h2>
 
             Ride with confidence.
@@ -1493,7 +1621,6 @@
             </span>
 
         </h2>
-
 
         <p>
 
@@ -1505,10 +1632,7 @@
 
     </div>
 
-
-
     <div class="safety-grid">
-
 
         <!-- SOS -->
 
@@ -1518,27 +1642,20 @@
                 🚨
             </div>
 
-
             <h3>
                 Quick SOS
             </h3>
 
-
             <p>
-
                 Get emergency assistance quickly during your ride
                 with an easy-to-access SOS option.
-
             </p>
-
 
             <span class="safety-tag">
                 Emergency Support
             </span>
 
         </div>
-
-
 
         <!-- HELMET -->
 
@@ -1548,27 +1665,20 @@
                 🪖
             </div>
 
-
             <h3>
                 Two-Helmet Safety
             </h3>
 
-
             <p>
-
                 Captains are expected to carry helmets for both
                 the captain and the passenger.
-
             </p>
-
 
             <span class="safety-tag">
                 Safety First
             </span>
 
         </div>
-
-
 
         <!-- LIVE LOCATION -->
 
@@ -1578,27 +1688,20 @@
                 📍
             </div>
 
-
             <h3>
                 Live Ride Sharing
             </h3>
 
-
             <p>
-
                 Share your ride details and live trip information
                 with someone you trust.
-
             </p>
-
 
             <span class="safety-tag">
                 Stay Connected
             </span>
 
         </div>
-
-
 
         <!-- PRIVACY -->
 
@@ -1608,11 +1711,9 @@
                 🔐
             </div>
 
-
             <h3>
                 Privacy First
             </h3>
-
 
             <p>
 
@@ -1620,7 +1721,6 @@
                 BAM Rides is designed with privacy in mind.
 
             </p>
-
 
             <span class="safety-tag">
                 Privacy Focused
@@ -1647,19 +1747,15 @@
                 YOUR JOURNEY
             </span>
 
-
             <h2>
                 My <span>Bookings</span>
             </h2>
-
 
             <p>
                 All your rides, together in one place.
             </p>
 
         </div>
-
-
 
         <div class="history-container">
 
@@ -1671,21 +1767,17 @@
                         Recent Trips
                     </h3>
 
-
                     <p>
                         Your previous ride bookings
                     </p>
 
                 </div>
 
-
                 <span id="historyCount">
                     0 Rides
                 </span>
 
             </div>
-
-
 
             <div id="bookingHistoryList">
 
@@ -1695,11 +1787,9 @@
                         🚕
                     </span>
 
-
                     <h3>
                         No rides yet
                     </h3>
-
 
                     <p>
                         Your booked rides will appear here.
@@ -1723,7 +1813,6 @@
 
     <div class="footer-container">
 
-
         <div class="footer-brand">
 
             <div class="brand">
@@ -1732,13 +1821,11 @@
                     ☀
                 </div>
 
-
                 <div>
 
                     <h2>
                         BAM Rides
                     </h2>
-
 
                     <span>
                         Ride • Connect • Odisha
@@ -1747,7 +1834,6 @@
                 </div>
 
             </div>
-
 
             <p>
 
@@ -1758,29 +1844,23 @@
 
         </div>
 
-
-
         <div class="footer-links">
 
             <h4>
                 Quick Links
             </h4>
 
-
             <a href="#home">
                 Home
             </a>
-
 
             <a href="#booking">
                 Book a Ride
             </a>
 
-
             <a href="#safety">
                 Safety
             </a>
-
 
             <a href="#bookingHistory">
                 My Bookings
@@ -1788,24 +1868,19 @@
 
         </div>
 
-
-
         <div class="footer-links">
 
             <h4>
                 Platform
             </h4>
 
-
             <a href="#whyBam">
                 Why BAM
             </a>
 
-
             <a href="#captain">
                 Become a Captain
             </a>
-
 
             <a href="#liveRides">
                 Live Rides
@@ -1814,8 +1889,6 @@
         </div>
 
     </div>
-
-
 
     <div class="footer-bottom">
 
@@ -1840,7 +1913,6 @@
 
     <div class="booking-modal-card">
 
-
         <!-- CLOSE -->
 
         <button id="modalClose"
@@ -1859,13 +1931,11 @@
                 🚕
             </div>
 
-
             <div>
 
                 <span class="modal-label">
                     BAM RIDES
                 </span>
-
 
                 <h2>
                     Confirm Your Ride
@@ -1884,13 +1954,11 @@
                 <span class="route-dot pickup">
                 </span>
 
-
                 <div>
 
                     <small>
                         PICKUP
                     </small>
-
 
                     <strong id="modalPickup">
                         —
@@ -1900,25 +1968,19 @@
 
             </div>
 
-
-
             <div class="route-line">
             </div>
-
-
 
             <div class="route-point">
 
                 <span class="route-dot destination">
                 </span>
 
-
                 <div>
 
                     <small>
                         DESTINATION
                     </small>
-
 
                     <strong id="modalDrop">
                         —
@@ -1930,8 +1992,6 @@
 
         </div>
 
-
-
         <!-- BOOKING MESSAGE -->
 
         <div id="bookingMessage"
@@ -1940,8 +2000,6 @@
             Searching for nearby drivers...
 
         </div>
-
-
 
         <!-- CONFIRM FORM -->
 
@@ -1955,8 +2013,6 @@
             </button>
 
         </form>
-
-
 
         <p class="modal-note">
 
@@ -1985,18 +2041,311 @@
 
         </button>
 
-
         <div class="history-detail-icon">
             🚕
         </div>
-
 
         <h2>
             Booking Details
         </h2>
 
-
         <div id="historyDetailContent">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     RIDE LIFECYCLE / TRACKING MODAL
+===================================================== -->
+
+<div id="rideTrackingModal" class="ride-tracking-modal">
+
+    <div class="ride-tracking-card">
+
+        <!-- HEADER -->
+        <div class="ride-tracking-header">
+
+            <div class="tracking-header-left">
+
+                <div class="tracking-icon">
+                    🚕
+                </div>
+
+                <div>
+
+                    <span class="tracking-label">
+                        BAM RIDES
+                    </span>
+
+                    <h2 id="trackingTitle">
+                        Searching for Captain
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <button
+                id="rideTrackingClose"
+                class="tracking-close"
+                type="button">
+                ×
+            </button>
+
+        </div>
+
+        <!-- ROUTE -->
+        <div class="tracking-route">
+
+            <div class="tracking-location">
+
+                <span class="tracking-dot pickup">
+                </span>
+
+                <div>
+
+                    <small>
+                        PICKUP
+                    </small>
+
+                    <strong id="trackingPickup">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="tracking-line">
+            </div>
+
+            <div class="tracking-location">
+
+                <span class="tracking-dot destination">
+                </span>
+
+                <div>
+
+                    <small>
+                        DESTINATION
+                    </small>
+
+                    <strong id="trackingDrop">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STATUS -->
+        <div
+            id="trackingStatusMessage"
+            class="tracking-status-message">
+
+            Finding a nearby BAM captain...
+
+        </div>
+
+        <!-- CAPTAIN CARD -->
+        <div
+            id="trackingCaptainCard"
+            class="tracking-captain-card">
+
+            <div class="tracking-captain-avatar">
+                👨‍✈️
+            </div>
+
+            <div class="tracking-captain-info">
+
+                <span>
+                    BAM Captain
+                </span>
+
+                <strong id="trackingCaptainName">
+                    —
+                </strong>
+
+                <small id="trackingCaptainVehicle">
+                    —
+                </small>
+
+            </div>
+
+            <div class="tracking-captain-rating">
+
+                ⭐
+                <strong id="trackingCaptainRating">
+                    4.9
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- ETA -->
+        <div class="tracking-eta-card">
+
+            <div>
+
+                <span>
+                    ETA
+                </span>
+
+                <strong id="trackingETA">
+                    —
+                </strong>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Fare
+                </span>
+
+                <strong id="trackingFare">
+                    ₹0
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- LIFECYCLE -->
+        <div class="ride-lifecycle">
+
+            <div
+                class="lifecycle-step active"
+                data-step="searching">
+
+                <div class="lifecycle-dot">
+                    1
+                </div>
+
+                <div>
+
+                    <strong>
+                        Searching for Captain
+                    </strong>
+
+                    <span>
+                        Finding a nearby captain
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div
+                class="lifecycle-step"
+                data-step="found">
+
+                <div class="lifecycle-dot">
+                    2
+                </div>
+
+                <div>
+
+                    <strong>
+                        Captain Found
+                    </strong>
+
+                    <span>
+                        Your captain has accepted the ride
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div
+                class="lifecycle-step"
+                data-step="arriving">
+
+                <div class="lifecycle-dot">
+                    3
+                </div>
+
+                <div>
+
+                    <strong>
+                        Captain Arriving
+                    </strong>
+
+                    <span>
+                        Captain is coming to pickup
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div
+                class="lifecycle-step"
+                data-step="started">
+
+                <div class="lifecycle-dot">
+                    4
+                </div>
+
+                <div>
+
+                    <strong>
+                        Ride Started
+                    </strong>
+
+                    <span>
+                        Your trip has started
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div
+                class="lifecycle-step"
+                data-step="completed">
+
+                <div class="lifecycle-dot">
+                    5
+                </div>
+
+                <div>
+
+                    <strong>
+                        Ride Completed
+                    </strong>
+
+                    <span>
+                        Trip completed successfully
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTION -->
+        <button
+            id="trackingActionBtn"
+            class="tracking-action-btn"
+            type="button">
+
+            Finding Captain...
+
+        </button>
+
+        <div class="tracking-demo-note">
+
+            🔒 Frontend demo — real-time GPS,
+            captain matching and backend will be connected later.
 
         </div>
 

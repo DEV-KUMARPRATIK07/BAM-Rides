@@ -469,23 +469,18 @@ section::after {
   overflow: hidden;
 }
 
-
 /* Konark wheel style decoration */
 
 .hero::before {
   content: "";
-
   position: absolute;
-
   width: 440px;
   height: 440px;
-
   right: -190px;
   bottom: -180px;
 
   border:
     2px solid rgba(228, 154, 47, 0.12);
-
   border-radius: 50%;
 
   background:
@@ -498,7 +493,6 @@ section::after {
   box-shadow:
     inset 0 0 0 18px rgba(228, 154, 47, 0.035),
     inset 0 0 0 36px rgba(228, 154, 47, 0.035);
-
   pointer-events: none;
 }
 
@@ -508,22 +502,16 @@ section::after {
 
 .hero-text {
   position: relative;
-
   z-index: 2;
-
   max-width: 650px;
 }
 
 .location-badge {
   display: inline-flex;
-
   align-items: center;
   gap: 8px;
-
   padding: 8px 14px;
-
   margin-bottom: 22px;
-
   color: var(--sun-light);
 
   background:
@@ -533,12 +521,9 @@ section::after {
     1px solid rgba(228, 154, 47, 0.25);
 
   border-radius: 100px;
-
   font-size: 10px;
   font-weight: 900;
-
   text-transform: uppercase;
-
   letter-spacing: 1.4px;
 }
 
@@ -549,52 +534,40 @@ section::after {
     clamp(43px, 6vw, 75px);
 
   line-height: 0.98;
-
   letter-spacing: -4px;
 }
 
 .hero-text h1 span {
   color: var(--sun-light);
-
   text-shadow:
     0 8px 30px rgba(228, 154, 47, 0.18);
 }
 
 .hero-text p {
   max-width: 570px;
-
   margin-bottom: 30px;
 
   color:
     rgba(255, 248, 233, 0.62);
 
   font-size: 16px;
-
   line-height: 1.8;
 }
 
 .hero-buttons {
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 12px;
-
   margin-bottom: 28px;
 }
 
 #bookRideBtn {
   min-height: 50px;
-
   padding: 0 24px;
-
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   border-radius: 10px;
-
   color: #21160d;
 
   background:
@@ -609,78 +582,59 @@ section::after {
 
   box-shadow:
     0 12px 30px rgba(228, 154, 47, 0.2);
-
   transition: var(--transition);
 }
 
 #bookRideBtn:hover {
   transform: translateY(-3px);
-
   box-shadow:
     0 17px 40px rgba(228, 154, 47, 0.3);
 }
 
 .secondary-btn {
   min-height: 50px;
-
   padding: 0 22px;
-
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   border-radius: 10px;
-
   color: #fff8e9;
 
   background:
     rgba(255, 255, 255, 0.045);
-
   border:
     1px solid rgba(255, 255, 255, 0.13);
-
   font-size: 13px;
   font-weight: 800;
-
   transition: var(--transition);
 }
 
 .secondary-btn:hover {
   color: var(--sun-light);
-
   border-color:
     rgba(228, 154, 47, 0.35);
-
   background:
     rgba(228, 154, 47, 0.07);
 }
 
 .trust-points {
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 19px;
-
   color:
     rgba(255, 248, 233, 0.45);
-
   font-size: 10px;
   font-weight: 700;
 }
 
 .trust-points span {
   display: flex;
-
   align-items: center;
-
   gap: 7px;
 }
 
 .trust-points span::before {
   content: "✦";
-
   color: var(--sun);
 }
 
@@ -690,32 +644,23 @@ section::after {
 
 .hero-visual {
   position: relative;
-
   min-height: 450px;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   z-index: 2;
 }
 
 .hero-card {
   position: relative;
-
   width: min(100%, 500px);
-
   padding: 17px;
-
   border-radius: 25px;
 
   background:
     rgba(255, 248, 233, 0.07);
-
   border:
     1px solid rgba(228, 154, 47, 0.2);
-
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.3);
 
@@ -725,53 +670,37 @@ section::after {
 
 .hero-card-top {
   display: flex;
-
   align-items: center;
   justify-content: space-between;
-
   padding: 0 4px;
-
   margin-bottom: 14px;
 }
 
 .online {
   display: flex;
-
   align-items: center;
-
   gap: 7px;
-
   color: #80c997;
-
   font-size: 9px;
   font-weight: 900;
-
   letter-spacing: 1px;
-
   text-transform: uppercase;
 }
 
 .online::before {
   content: "";
-
   width: 7px;
   height: 7px;
-
   border-radius: 50%;
-
   background: #58b873;
-
   box-shadow:
     0 0 12px rgba(88, 184, 115, 0.8);
 }
 
 .hero-map {
   position: relative;
-
   height: 300px;
-
   overflow: hidden;
-
   border-radius: 18px;
 
   background:
@@ -790,9 +719,7 @@ section::after {
 
 .hero-map::before {
   content: "";
-
   position: absolute;
-
   inset: 0;
 
   background-image:
@@ -807,7 +734,6 @@ section::after {
     );
 
   background-size: 35px 35px;
-
   opacity: 0.7;
 }
 
@@ -816,62 +742,49 @@ section::after {
 
   background:
     rgba(255, 248, 233, 0.09);
-
   border-radius: 100px;
-
   z-index: 1;
 }
 
 .road-one {
   width: 120%;
   height: 25px;
-
   left: -10%;
   top: 28%;
-
   transform: rotate(-17deg);
 }
 
 .road-two {
   width: 120%;
   height: 18px;
-
   left: -10%;
   top: 63%;
-
   transform: rotate(12deg);
 }
 
 .road-three {
   width: 24px;
   height: 120%;
-
   left: 49%;
   top: -10%;
-
   transform: rotate(17deg);
 }
 
 .map-pin {
   position: absolute;
-
   width: 17px;
   height: 17px;
-
   z-index: 5;
 
   border-radius:
     50% 50% 50% 0;
-
   transform: rotate(-45deg);
 }
 
 .pickup-pin {
   left: 24%;
   top: 31%;
-
   background: #5fbc7d;
-
   box-shadow:
     0 0 0 7px rgba(95, 188, 125, 0.13);
 }
@@ -879,24 +792,18 @@ section::after {
 .destination-pin {
   right: 22%;
   bottom: 24%;
-
   background: #d05b48;
-
   box-shadow:
     0 0 0 7px rgba(208, 91, 72, 0.13);
 }
 
 .map-car {
   position: absolute;
-
   width: 45px;
   height: 26px;
-
   right: 35%;
   top: 47%;
-
   z-index: 4;
-
   border-radius: 8px;
 
   background:
@@ -4639,4 +4546,1029 @@ section::after {
         padding: 20px 16px;
     }
 
+}
+
+/* =========================================================
+   RIDE TRACKING / LIFECYCLE
+========================================================= */
+
+.ride-tracking-modal {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.72);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 9999;
+
+    overflow-y: auto;
+}
+
+.ride-tracking-modal.active {
+    display: flex;
+}
+
+
+.ride-tracking-card {
+    width: 100%;
+    max-width: 560px;
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.28);
+
+    position: relative;
+
+    animation: rideTrackingOpen 0.25s ease;
+}
+
+@keyframes rideTrackingOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* HEADER */
+
+.ride-tracking-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.tracking-header-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.tracking-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: #fff3d6;
+
+    font-size: 25px;
+}
+
+.tracking-label {
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+
+    opacity: 0.65;
+
+    margin-bottom: 3px;
+}
+
+.ride-tracking-header h2 {
+    margin: 0;
+
+    font-size: 22px;
+}
+
+.tracking-close {
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+/* ROUTE */
+
+.tracking-route {
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border-radius: 18px;
+
+    margin-bottom: 18px;
+}
+
+.tracking-location {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.tracking-location small {
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    opacity: 0.55;
+
+    margin-bottom: 4px;
+}
+
+.tracking-location strong {
+    display: block;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+}
+
+.tracking-dot {
+    width: 11px;
+    height: 11px;
+
+    min-width: 11px;
+
+    border-radius: 50%;
+
+    margin-top: 5px;
+}
+
+.tracking-dot.pickup {
+    background: #16a34a;
+
+    box-shadow:
+        0 0 0 5px rgba(22, 163, 74, 0.12);
+}
+
+.tracking-dot.destination {
+    background: #dc2626;
+
+    box-shadow:
+        0 0 0 5px rgba(220, 38, 38, 0.12);
+}
+
+.tracking-line {
+    width: 2px;
+    height: 22px;
+
+    background: #cbd5e1;
+
+    margin-left: 4px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+/* STATUS */
+
+.tracking-status-message {
+    text-align: center;
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: #fff8e8;
+
+    color: #8a5a00;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+/* CAPTAIN */
+
+.tracking-captain-card {
+    display: none;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    margin-bottom: 16px;
+}
+
+.tracking-captain-card.visible {
+    display: flex;
+}
+
+.tracking-captain-avatar {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    font-size: 23px;
+}
+
+.tracking-captain-info {
+    flex: 1;
+}
+
+.tracking-captain-info span {
+    display: block;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    opacity: 0.55;
+
+    font-weight: 800;
+}
+
+.tracking-captain-info strong {
+    display: block;
+
+    font-size: 15px;
+
+    margin: 3px 0;
+}
+
+.tracking-captain-info small {
+    font-size: 12px;
+
+    opacity: 0.65;
+}
+
+.tracking-captain-rating {
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+
+/* ETA */
+
+.tracking-eta-card {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.tracking-eta-card > div {
+    padding: 14px;
+
+    background: #f8fafc;
+
+    border-radius: 15px;
+}
+
+.tracking-eta-card span {
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    opacity: 0.5;
+
+    margin-bottom: 4px;
+}
+
+.tracking-eta-card strong {
+    font-size: 18px;
+}
+
+
+/* LIFECYCLE */
+
+.ride-lifecycle {
+    position: relative;
+
+    margin: 10px 0 22px;
+}
+
+.lifecycle-step {
+    display: flex;
+
+    gap: 14px;
+
+    position: relative;
+
+    padding-bottom: 20px;
+
+    opacity: 0.38;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.lifecycle-step:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    left: 14px;
+
+    top: 30px;
+
+    width: 2px;
+
+    height: calc(100% - 18px);
+
+    background: #dbe2ea;
+}
+
+.lifecycle-dot {
+    width: 30px;
+    height: 30px;
+
+    min-width: 30px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #e5e7eb;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.lifecycle-step strong {
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 3px;
+}
+
+.lifecycle-step span {
+    display: block;
+
+    font-size: 11px;
+
+    opacity: 0.65;
+
+    line-height: 1.4;
+}
+
+.lifecycle-step.active {
+    opacity: 1;
+
+    transform: translateX(2px);
+}
+
+.lifecycle-step.active .lifecycle-dot {
+    background: #111827;
+
+    color: #ffffff;
+}
+
+.lifecycle-step.completed {
+    opacity: 1;
+}
+
+.lifecycle-step.completed .lifecycle-dot {
+    background: #16a34a;
+
+    color: #ffffff;
+}
+
+.lifecycle-step.completed:not(:last-child)::after {
+    background: #16a34a;
+}
+
+
+/* ACTION */
+
+.tracking-action-btn {
+    width: 100%;
+
+    min-height: 50px;
+
+    border: 0;
+
+    border-radius: 14px;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.tracking-action-btn:hover {
+    transform: translateY(-1px);
+
+    opacity: 0.94;
+}
+
+
+/* NOTE */
+
+.tracking-demo-note {
+    text-align: center;
+
+    font-size: 10px;
+
+    opacity: 0.5;
+
+    line-height: 1.5;
+
+    margin-top: 14px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .ride-tracking-modal {
+        padding: 10px;
+    }
+
+    .ride-tracking-card {
+        padding: 20px;
+
+        border-radius: 23px;
+
+        max-height: 95vh;
+    }
+
+    .ride-tracking-header h2 {
+        font-size: 19px;
+    }
+
+    .tracking-icon {
+        width: 45px;
+        height: 45px;
+
+        font-size: 21px;
+    }
+
+    .tracking-captain-card {
+        padding: 13px;
+    }
+
+    .tracking-eta-card strong {
+        font-size: 16px;
+    }
+
+}
+
+/* =========================================================
+   BAM RIDES — ACCOUNT / PROFILE
+========================================================= */
+
+.account-section {
+    padding: 90px 0;
+    position: relative;
+}
+
+.account-section .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.account-section .section-heading h2 {
+    margin: 12px 0 10px;
+    font-size: 36px;
+}
+
+.account-section .section-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    opacity: 0.75;
+}
+
+.account-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.account-card {
+    padding: 28px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+.account-card h3 {
+    margin: 0 0 22px;
+    font-size: 20px;
+}
+
+
+/* PROFILE */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: 800;
+
+    background: linear-gradient(
+        135deg,
+        #f4b942,
+        #d9822b
+    );
+
+    color: #17120b;
+
+    box-shadow: 0 10px 30px rgba(244, 185, 66, 0.25);
+}
+
+.profile-info h3 {
+    margin: 0 0 6px;
+}
+
+.profile-info p {
+    margin: 0 0 9px;
+    opacity: 0.7;
+}
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 10px;
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    background: rgba(46, 204, 113, 0.12);
+    color: #2ecc71;
+}
+
+/* BUTTONS */
+
+.account-primary-btn,
+.account-secondary-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 18px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.account-primary-btn {
+    background: linear-gradient(
+        135deg,
+        #f4b942,
+        #d9822b
+    );
+
+    color: #17120b;
+
+    box-shadow: 0 10px 25px rgba(244, 185, 66, 0.18);
+}
+
+.account-secondary-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.account-primary-btn:hover,
+.account-secondary-btn:hover {
+    transform: translateY(-2px);
+}
+
+.account-primary-btn:active,
+.account-secondary-btn:active {
+    transform: translateY(0);
+}
+
+/* ACCOUNT OPTIONS */
+
+.account-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    cursor: pointer;
+    transition: padding 0.2s ease;
+}
+
+.account-option:last-child {
+    border-bottom: 0;
+}
+
+.account-option:hover {
+    padding-left: 6px;
+}
+
+.account-option > div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.option-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(244, 185, 66, 0.10);
+
+    font-size: 18px;
+}
+
+.account-option strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.account-option p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.62;
+}
+
+.option-arrow {
+    font-size: 27px;
+    opacity: 0.45;
+}
+
+
+/* RIDE STATISTICS */
+
+.ride-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.ride-stat {
+    padding: 18px 10px;
+    border-radius: 15px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ride-stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.ride-stat span {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+
+/* SAFETY */
+
+.safety-account-card {
+    position: relative;
+}
+
+.safety-account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.safety-account-header > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.safety-account-header h3 {
+    margin: 0;
+}
+
+.safety-account-card p {
+    line-height: 1.6;
+    opacity: 0.68;
+    font-size: 14px;
+}
+
+.safety-status {
+    padding: 6px 10px;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.10);
+}
+
+/* =========================================================
+   PROFILE MODAL
+========================================================= */
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.70);
+
+    z-index: 9999;
+}
+
+.profile-modal.active {
+    display: flex;
+}
+
+.profile-modal-box {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 32px;
+
+    border-radius: 24px;
+
+    background: #171717;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.45);
+
+    position: relative;
+}
+
+.profile-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.profile-modal-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.profile-modal .section-heading {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.profile-modal .section-heading h2 {
+    font-size: 28px;
+}
+
+
+/* PROFILE FORM */
+
+.profile-form-group {
+    margin-bottom: 18px;
+}
+
+.profile-form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    opacity: 0.85;
+}
+
+.profile-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    border-radius: 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: rgba(255, 255, 255, 0.06);
+
+    color: inherit;
+
+    outline: none;
+
+    font-family: inherit;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.profile-form-group input:focus {
+    border-color: rgba(244, 185, 66, 0.75);
+
+    box-shadow:
+        0 0 0 3px rgba(244, 185, 66, 0.10);
+}
+
+.profile-form-group input::placeholder {
+    opacity: 0.4;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .account-section {
+        padding: 70px 0;
+    }
+
+    .account-section .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .account-section {
+        padding: 55px 0;
+    }
+
+    .account-card {
+        padding: 21px;
+        border-radius: 18px;
+    }
+
+    .profile-header {
+        align-items: flex-start;
+    }
+
+    .profile-avatar {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        font-size: 22px;
+    }
+
+    .ride-stats {
+        gap: 7px;
+    }
+
+    .ride-stat {
+        padding: 14px 6px;
+    }
+
+    .ride-stat strong {
+        font-size: 21px;
+    }
+
+    .ride-stat span {
+        font-size: 10px;
+    }
+
+    .profile-modal-box {
+        padding: 25px 20px;
+    }
 }
